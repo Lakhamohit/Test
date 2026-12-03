@@ -34,17 +34,33 @@
 
   <button id="themeBtn" class="theme-btn" onclick="cycleTheme()">Theme: System</button>
   <h1>Terminal Interface</h1>
-  <p>Click the button to cycle through System, Dark, Light, and Maroon modes.</p>
+  <p>Click the button to cycle through System, Dark, Light, Maroon, and 10 extra themes.</p>
 
   <script>
-    const modes = ['system', 'dark', 'light', 'maroon'];
+    const modes = [
+      'system', 'dark', 'light', 'maroon',
+      'navy', 'forest', 'plum', 'slate', 'espresso',
+      'matrix', 'amber', 'sepia', 'mint', 'sky'
+    ];
     let currentIndex = 0;
 
     // Color palettes for each theme
     const palettes = {
-      dark:   { bg: '#08090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' },
-      light:  { bg: '#f3f4f6', text: '#08090c', hover: 'rgba(8, 9, 12, 0.1)' },
-      maroon: { bg: '#2b090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }
+      dark:     { bg: '#08090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' },
+      light:    { bg: '#f3f4f6', text: '#08090c', hover: 'rgba(8, 9, 12, 0.1)' },
+      maroon:   { bg: '#2b090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' },
+      
+      // 10 New Themes
+      navy:     { bg: '#09152b', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Deep Navy
+      forest:   { bg: '#092b16', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Dark Forest Green
+      plum:     { bg: '#22092b', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Deep Royal Plum
+      slate:    { bg: '#1e293b', text: '#f8fafc', hover: 'rgba(248, 250, 252, 0.15)' }, // Cool Slate Gray
+      espresso: { bg: '#23170f', text: '#f5ebe0', hover: 'rgba(245, 235, 224, 0.15)' }, // Dark Coffee Brown
+      matrix:   { bg: '#050f05', text: '#4ade80', hover: 'rgba(74, 222, 128, 0.15)' },  // Hacker Green on Black
+      amber:    { bg: '#140c02', text: '#fbbf24', hover: 'rgba(251, 191, 36, 0.15)' },  // Retro Amber CRT
+      sepia:    { bg: '#f4ecd8', text: '#433422', hover: 'rgba(67, 52, 34, 0.1)' },     // Warm Paper Reading Mode
+      mint:     { bg: '#ecfdf5', text: '#064e3b', hover: 'rgba(6, 78, 59, 0.1)' },      // Soft Pastel Mint
+      sky:      { bg: '#f0f9ff', text: '#0c4a6e', hover: 'rgba(12, 74, 110, 0.1)' }     // Crisp Light Sky Blue
     };
 
     // Detect OS dark/light preference
@@ -63,7 +79,7 @@
       document.documentElement.style.setProperty('--text-color', activePalette.text);
       document.documentElement.style.setProperty('--hover-bg', activePalette.hover);
 
-      // Update button text (capitalize first letter)
+      // Update button text
       document.getElementById('themeBtn').textContent = 
         `Theme: ${mode.charAt(0).toUpperCase() + mode.slice(1)}`;
     }
