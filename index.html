@@ -5,7 +5,9 @@
     :root {
       --bg-color: #08090c;
       --text-color: #f3f4f6;
-      --hover-bg: rgba(243, 244, 246, 0.15);
+      --surface-bg: rgba(255, 255, 255, 0.08);
+      --border-color: rgba(255, 255, 255, 0.18);
+      --accent-dot: #f3f4f6;
     }
 
     body {
@@ -13,91 +15,242 @@
       color: var(--text-color);
       font-family: 'Courier New', Courier, monospace;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      margin: 0;
+      padding: 40px;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    .theme-btn {
-      background-color: transparent;
+    /* Container anchored top-right */
+    .theme-widget {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+
+    /* Attractive Glass Pill Button */
+    .theme-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-bg);
       color: var(--text-color);
-      border: 1px solid var(--text-color);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 18px;
+      border-radius: 999px;
       font-family: inherit;
-      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: bold;
       cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .theme-btn:hover {
-      background-color: var(--hover-bg);
+    .theme-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      border-color: var(--text-color);
+    }
+
+    .theme-trigger:active {
+      transform: scale(0.97);
+    }
+
+    /* Glowing Active Color Dot */
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent-dot);
+      border: 1.5px solid var(--text-color);
+      box-shadow: 0 0 8px var(--accent-dot);
+    }
+
+    /* Dropdown Swatch Panel */
+    .theme-menu {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      width: 240px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.96);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .theme-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Top Mode Buttons (System / Light / Dark) */
+    .base-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .mode-chip {
+      background: var(--surface-bg);
+      color: var(--text-color);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-chip:hover, .mode-chip.active {
+      border-color: var(--text-color);
+      font-weight: bold;
+    }
+
+    /* Color Swatch Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 2px solid rgba(128, 128, 128, 0.35);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+      border-color: var(--text-color);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text-color);
+      box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
     }
   </style>
 </head>
 <body>
 
-  <button id="themeBtn" class="theme-btn" onclick="cycleTheme()">Theme: System</button>
+  <!-- Floating Theme Switcher -->
+  <div class="theme-widget" id="themeWidget">
+    <button class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="themeLabel">System</span>
+      <span>▾</span>
+    </button>
+
+    <div class="theme-menu" id="themeMenu">
+      <div class="base-modes">
+        <button class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
+        <button class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
+        <button class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
+      </div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </div>
+  </div>
+
   <h1>Terminal Interface</h1>
-  <p>Click the button to cycle through System, Dark, Light, Maroon, and 10 extra themes.</p>
+  <p>Click the floating pill button in the top-right corner to pick any theme.</p>
 
   <script>
-    const modes = [
-      'system', 'dark', 'light', 'maroon',
-      'navy', 'forest', 'plum', 'slate', 'espresso',
-      'matrix', 'amber', 'sepia', 'mint', 'sky'
-    ];
-    let currentIndex = 0;
-
-    // Color palettes for each theme
     const palettes = {
-      dark:     { bg: '#08090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' },
-      light:    { bg: '#f3f4f6', text: '#08090c', hover: 'rgba(8, 9, 12, 0.1)' },
-      maroon:   { bg: '#2b090c', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' },
-      
-      // 10 New Themes
-      navy:     { bg: '#09152b', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Deep Navy
-      forest:   { bg: '#092b16', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Dark Forest Green
-      plum:     { bg: '#22092b', text: '#f3f4f6', hover: 'rgba(243, 244, 246, 0.15)' }, // Deep Royal Plum
-      slate:    { bg: '#1e293b', text: '#f8fafc', hover: 'rgba(248, 250, 252, 0.15)' }, // Cool Slate Gray
-      espresso: { bg: '#23170f', text: '#f5ebe0', hover: 'rgba(245, 235, 224, 0.15)' }, // Dark Coffee Brown
-      matrix:   { bg: '#050f05', text: '#4ade80', hover: 'rgba(74, 222, 128, 0.15)' },  // Hacker Green on Black
-      amber:    { bg: '#140c02', text: '#fbbf24', hover: 'rgba(251, 191, 36, 0.15)' },  // Retro Amber CRT
-      sepia:    { bg: '#f4ecd8', text: '#433422', hover: 'rgba(67, 52, 34, 0.1)' },     // Warm Paper Reading Mode
-      mint:     { bg: '#ecfdf5', text: '#064e3b', hover: 'rgba(6, 78, 59, 0.1)' },      // Soft Pastel Mint
-      sky:      { bg: '#f0f9ff', text: '#0c4a6e', hover: 'rgba(12, 74, 110, 0.1)' }     // Crisp Light Sky Blue
+      dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
+      light:    { bg: '#f3f4f6', text: '#08090c', isLight: true  },
+      maroon:   { bg: '#2b090c', text: '#f3f4f6', isLight: false },
+      navy:     { bg: '#09152b', text: '#f3f4f6', isLight: false },
+      forest:   { bg: '#092b16', text: '#f3f4f6', isLight: false },
+      plum:     { bg: '#22092b', text: '#f3f4f6', isLight: false },
+      slate:    { bg: '#1e293b', text: '#f8fafc', isLight: false },
+      espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
+      matrix:   { bg: '#050f05', text: '#4ade80', isLight: false },
+      amber:    { bg: '#140c02', text: '#fbbf24', isLight: false },
+      sepia:    { bg: '#f4ecd8', text: '#433422', isLight: true  },
+      mint:     { bg: '#ecfdf5', text: '#064e3b', isLight: true  },
+      sky:      { bg: '#f0f9ff', text: '#0c4a6e', isLight: true  }
     };
 
-    // Detect OS dark/light preference
+    const customColors = [
+      'maroon', 'navy', 'forest', 'plum', 'slate',
+      'espresso', 'matrix', 'amber', 'sepia', 'mint', 'sky'
+    ];
+
+    let currentMode = 'system';
     const systemMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    function applyTheme(mode) {
-      let activePalette;
+    // Build visual color swatch buttons dynamically
+    const swatchGrid = document.getElementById('swatchGrid');
+    customColors.forEach(name => {
+      const btn = document.createElement('button');
+      btn.className = 'swatch-btn';
+      btn.title = name.charAt(0).toUpperCase() + name.slice(1);
+      btn.dataset.mode = name;
+      // Show split preview of background + text accent
+      btn.style.background = `linear-gradient(135deg, ${palettes[name].bg} 65%, ${palettes[name].text} 65%)`;
+      btn.onclick = () => setTheme(name);
+      swatchGrid.appendChild(btn);
+    });
 
-      if (mode === 'system') {
-        activePalette = systemMediaQuery.matches ? palettes.dark : palettes.light;
-      } else {
-        activePalette = palettes[mode];
-      }
-
-      document.documentElement.style.setProperty('--bg-color', activePalette.bg);
-      document.documentElement.style.setProperty('--text-color', activePalette.text);
-      document.documentElement.style.setProperty('--hover-bg', activePalette.hover);
-
-      // Update button text
-      document.getElementById('themeBtn').textContent = 
-        `Theme: ${mode.charAt(0).toUpperCase() + mode.slice(1)}`;
+    function toggleMenu() {
+      document.getElementById('themeMenu').classList.toggle('open');
     }
 
-    function cycleTheme() {
-      currentIndex = (currentIndex + 1) % modes.length;
-      applyTheme(modes[currentIndex]);
-    }
-
-    // Listen for live OS theme changes while in 'system' mode
-    systemMediaQuery.addEventListener('change', () => {
-      if (modes[currentIndex] === 'system') {
-        applyTheme('system');
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const widget = document.getElementById('themeWidget');
+      if (!widget.contains(e.target)) {
+        document.getElementById('themeMenu').classList.remove('open');
       }
     });
 
-    // Initialize on page load
-    applyTheme(modes[currentIndex]);
+    function setTheme(mode) {
+      currentMode = mode;
+      const activePalette = mode === 'system'
+        ? (systemMediaQuery.matches ? palettes.dark : palettes.light)
+        : palettes[mode];
+
+      document.documentElement.style.setProperty('--bg-color', activePalette.bg);
+      document.documentElement.style.setProperty('--text-color', activePalette.text);
+      document.documentElement.style.setProperty('--accent-dot', activePalette.text);
+      document.documentElement.style.setProperty(
+        '--surface-bg',
+        activePalette.isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)'
+      );
+      document.documentElement.style.setProperty(
+        '--border-color',
+        activePalette.isLight ? 'rgba(0, 0, 0, 0.16)' : 'rgba(255, 255, 255, 0.18)'
+      );
+
+      // Update button text & active rings
+      document.getElementById('themeLabel').textContent =
+        mode === 'system' ? 'System' : mode.charAt(0).toUpperCase() + mode.slice(1);
+
+      document.querySelectorAll('.mode-chip, .swatch-btn').forEach(el => {
+        el.classList.toggle('active', el.dataset.mode === mode);
+      });
+    }
+
+    systemMediaQuery.addEventListener('change', () => {
+      if (currentMode === 'system') setTheme('system');
+    });
+
+    setTheme('system');
   </script>
 
 </body>
