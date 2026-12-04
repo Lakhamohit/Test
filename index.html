@@ -1,257 +1,1415 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLAISTUDIO — GEN AI STUDIO</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            voidbg: '#090A0F',
+            nodecard: '#11131A',
+            nodeelevated: '#181B25',
+            wireborder: '#252936',
+            cyanaccent: '#06B6D4',
+            violetaccent: '#8B5CF6',
+            emeraldaccent: '#10B981',
+            amberaccent: '#F59E0B',
+            roseaccent: '#F43F5E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg-color: #08090c;
-      --text-color: #f3f4f6;
-      --surface-bg: rgba(255, 255, 255, 0.08);
-      --border-color: rgba(255, 255, 255, 0.18);
-      --accent-dot: #f3f4f6;
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090A0F; }
+    ::-webkit-scrollbar-thumb { background: #252936; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #383E52; }
+
+    /* ComfyUI / n8n Dot Matrix Canvas Background */
+    .node-canvas-grid {
+      background-color: #090A0F;
+      background-image:
+        radial-gradient(rgba(139, 92, 246, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
     }
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Courier New', Courier, monospace;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 40px;
-      transition: background-color 0.35s ease, color 0.35s ease;
+    /* Animated SVG Data Packet Flow */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .wire-active {
+      stroke-dasharray: 8 4;
+      animation: dashFlow 0.65s linear infinite;
+      filter: drop-shadow(0 0 6px currentColor);
     }
 
-    /* Container anchored top-right */
-    .theme-widget {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 1000;
+    /* Node Execution Glow */
+    .node-running {
+      box-shadow: 0 0 0 1px #06B6D4, 0 0 28px rgba(6, 182, 212, 0.25);
+    }
+    .node-completed {
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    /* Attractive Glass Pill Button */
-    .theme-trigger {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-bg);
-      color: var(--text-color);
-      border: 1px solid var(--border-color);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    /* Audio Waveform Animation */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
     }
-
-    .theme-trigger:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-      border-color: var(--text-color);
-    }
-
-    .theme-trigger:active {
-      transform: scale(0.97);
-    }
-
-    /* Glowing Active Color Dot */
-    .status-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: var(--accent-dot);
-      border: 1.5px solid var(--text-color);
-      box-shadow: 0 0 8px var(--accent-dot);
-    }
-
-    /* Dropdown Swatch Panel */
-    .theme-menu {
-      position: absolute;
-      top: 54px;
-      right: 0;
-      width: 240px;
-      background: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px) scale(0.96);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .theme-menu.open {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Top Mode Buttons (System / Light / Dark) */
-    .base-modes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .mode-chip {
-      background: var(--surface-bg);
-      color: var(--text-color);
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 6px 4px;
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-chip:hover, .mode-chip.active {
-      border-color: var(--text-color);
-      font-weight: bold;
-    }
-
-    /* Color Swatch Grid */
-    .swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .swatch-btn {
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 2px solid rgba(128, 128, 128, 0.35);
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .swatch-btn:hover {
-      transform: scale(1.12);
-      border-color: var(--text-color);
-    }
-
-    .swatch-btn.active {
-      border-color: var(--text-color);
-      box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
+    .eq-playing {
+      animation: eqBounce 0.75s ease-in-out infinite;
     }
   </style>
 </head>
-<body>
+<body class="bg-voidbg text-zinc-100 font-sans antialiased selection:bg-cyanaccent/30 selection:text-cyan-100 overflow-x-hidden">
 
-  <!-- Floating Theme Switcher -->
-  <div class="theme-widget" id="themeWidget">
-    <button class="theme-trigger" id="themeTrigger" onclick="toggleMenu()">
-      <span class="status-dot" id="statusDot"></span>
-      <span id="themeLabel">System</span>
-      <span>▾</span>
-    </button>
+  <!-- ======================================================================= -->
+  <!-- TOP COMMAND BAR                                                         -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-nodecard/95 backdrop-blur-md border-b border-wireborder px-3 sm:px-5 py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & GitHub/Backend Mode Toggle -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanaccent via-violetaccent to-emeraldaccent flex items-center justify-center font-display font-bold text-voidbg text-sm tracking-tighter shadow-lg shadow-cyanaccent/20">
+            ML
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display font-bold tracking-tight text-white text-sm sm:text-base">MLAISTUDIO — GEN AI STUDIO</h1>
+            </div>
+            <p class="text-[10px] font-mono text-zinc-400 hidden sm:block">Multi-Agent Autonomous Gen AI Pipeline</p>
+          </div>
+        </div>
 
-    <div class="theme-menu" id="themeMenu">
-      <div class="base-modes">
-        <button class="mode-chip active" data-mode="system" onclick="setTheme('system')">Auto</button>
-        <button class="mode-chip" data-mode="light" onclick="setTheme('light')">Light</button>
-        <button class="mode-chip" data-mode="dark" onclick="setTheme('dark')">Dark</button>
+        <!-- Mode Toggle Pill -->
+        <button id="adapter-mode-btn" onclick="toggleAdapterMode()" class="px-2.5 py-1 rounded-full bg-amberaccent/15 border border-amberaccent/40 text-amber-300 font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 hover:bg-amberaccent/25 transition-colors" title="Click to switch between GitHub Mock Adapters and Live Backend Webhook Mode">
+          <span id="adapter-mode-dot" class="w-2 h-2 rounded-full bg-amberaccent animate-pulse"></span>
+          <span id="adapter-mode-label">GITHUB REPO MODE (MOCK ADAPTERS)</span>
+        </button>
       </div>
-      <div class="swatch-grid" id="swatchGrid"></div>
+
+      <!-- Center: Master Automation Presets + Primary Execute Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <select id="preset-selector" onchange="loadPipelinePreset(this.value)" class="appearance-none bg-voidbg border border-wireborder hover:border-zinc-600 rounded-xl pl-3 pr-8 py-2 text-xs font-medium text-zinc-200 focus:outline-none focus:border-cyanaccent cursor-pointer">
+            <option value="trailer">Preset: Full Script-to-Screen + Voice Film</option>
+            <option value="microdrama">Preset: Microdrama Vertical Sequence (9:16)</option>
+            <option value="comic">Preset: Comic Book Panel + Voiceover</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-2.5 pointer-events-none"></i>
+        </div>
+
+        <button id="execute-btn" onclick="PipelineRunner.execute()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyanaccent via-sky-500 to-violetaccent hover:brightness-110 text-voidbg font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-cyanaccent/25 transition-all">
+          <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+          <span id="execute-btn-text">Execute Autonomous Pipeline</span>
+        </button>
+
+        <button onclick="PipelineRunner.reset()" class="px-3 py-2 rounded-xl bg-nodeelevated hover:bg-zinc-800 border border-wireborder text-xs font-medium text-zinc-300 flex items-center gap-1.5 transition-colors" title="Reset all nodes to idle">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+      </div>
+
+      <!-- Right: Server Vault Drawer Button & GitHub JSON Export/Import -->
+      <div class="flex items-center gap-2">
+        <button onclick="openVaultDrawer()" class="px-3 py-2 rounded-xl bg-emeraldaccent/15 hover:bg-emeraldaccent/25 border border-emeraldaccent/40 text-emerald-300 text-xs font-semibold flex items-center gap-2 transition-colors">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          <span>Server Vault</span>
+          <span id="vault-total-badge" class="px-1.5 py-0.2 rounded-md bg-voidbg text-emerald-300 font-mono text-[11px]">4</span>
+        </button>
+
+        <button onclick="exportRepoJSON()" class="p-2 rounded-xl bg-nodeelevated hover:bg-zinc-800 border border-wireborder text-zinc-300 hover:text-white transition-colors" title="Export Pipeline + Vault JSON for GitHub Commit">
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </button>
+
+        <label class="p-2 rounded-xl bg-nodeelevated hover:bg-zinc-800 border border-wireborder text-zinc-300 hover:text-white cursor-pointer transition-colors" title="Import Pipeline + Vault JSON">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <input type="file" accept=".json" onchange="importRepoJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Live Autonomous Execution Progress Bar -->
+    <div id="pipeline-progress-wrap" class="mt-2.5 pt-2 border-t border-wireborder/70 flex items-center justify-between gap-4 text-[11px] font-mono">
+      <div class="flex items-center gap-2 text-zinc-400">
+        <span id="pipeline-status-indicator" class="w-2 h-2 rounded-full bg-zinc-600"></span>
+        <span id="pipeline-status-text">PIPELINE IDLE — Ready for autonomous multi-agent execution</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-32 sm:w-48 h-1.5 bg-voidbg rounded-full overflow-hidden border border-wireborder">
+          <div id="pipeline-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyanaccent via-violetaccent to-emeraldaccent transition-all duration-300"></div>
+        </div>
+        <span id="pipeline-timer" class="text-cyan-300 w-14 text-right">00.0s</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE: INTERACTIVE NODE CANVAS + RIGHT INSPECTOR DRAWER        -->
+  <!-- ======================================================================= -->
+  <div class="flex flex-col xl:flex-row min-h-[calc(100vh-92px)]">
+
+    <!-- CENTER: NODE-GRAPH AUTOMATION CANVAS -->
+    <main class="flex-1 overflow-auto node-canvas-grid relative p-4 sm:p-6">
+      
+      <!-- Canvas Toolbar Overlay -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-nodecard/90 backdrop-blur border border-wireborder rounded-xl px-3.5 py-2">
+        <div class="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+          <i data-lucide="workflow" class="w-4 h-4 text-violetaccent"></i>
+          <span>DAG TOPOLOGY:</span>
+          <span class="text-zinc-200">TRIGGER → LLM ORCHESTRATOR → [HIGGSFIELD → FLOW VIDEO] || [ELEVENLABS VOICE] → AUTO-VAULT</span>
+        </div>
+        <div class="text-[11px] font-mono text-zinc-400">
+          Click any node to inspect <span class="text-cyan-300">System Prompt</span>, <span class="text-violet-300">API Hook</span> & <span class="text-emerald-300">Live JSON I/O</span>
+        </div>
+      </div>
+
+      <!-- Scrollable Node Graph Stage (Fixed logical coordinate space for crisp SVG Bezier wires) -->
+      <div id="graph-stage" class="relative w-[1340px] h-[740px] mx-auto select-none">
+        
+        <!-- SVG BEZIER CONNECTION WIRES LAYER -->
+        <svg id="pipeline-wires-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1340 740">
+          <defs>
+            <linearGradient id="grad-cyan-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#06B6D4" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+            <linearGradient id="grad-violet-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+            <linearGradient id="grad-amber-sky" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#38BDF8" />
+            </linearGradient>
+            <linearGradient id="grad-violet-rose" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#F43F5E" />
+            </linearGradient>
+            <linearGradient id="grad-to-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+
+          <!-- Wire 1: Node 1 (Trigger) -> Node 2 (LLM Orchestrator) -->
+          <path id="wire-1-2" d="M 300 210 C 340 210, 340 210, 380 210" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-1-2-glow" d="M 300 210 C 340 210, 340 210, 380 210" fill="none" stroke="url(#grad-cyan-violet)" stroke-width="3" class="opacity-0 transition-opacity" />
+
+          <!-- Wire 2: Node 2 (LLM) -> Node 3 (Higgsfield Keyframes) [Upper Visual Branch] -->
+          <path id="wire-2-3" d="M 670 175 C 715 175, 715 140, 755 140" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-2-3-glow" d="M 670 175 C 715 175, 715 140, 755 140" fill="none" stroke="url(#grad-violet-amber)" stroke-width="3" class="opacity-0 transition-opacity" />
+
+          <!-- Wire 3: Node 3 (Higgsfield) -> Node 4 (Google Flow Motion) -->
+          <path id="wire-3-4" d="M 1025 140 C 1055 140, 1055 140, 1075 140" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-3-4-glow" d="M 1025 140 C 1055 140, 1055 140, 1075 140" fill="none" stroke="url(#grad-amber-sky)" stroke-width="3" class="opacity-0 transition-opacity" />
+
+          <!-- Wire 4: Node 2 (LLM) -> Node 5 (ElevenLabs Audio) [Lower Parallel Branch] -->
+          <path id="wire-2-5" d="M 670 265 C 715 265, 715 475, 755 475" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-2-5-glow" d="M 670 265 C 715 265, 715 475, 755 475" fill="none" stroke="url(#grad-violet-rose)" stroke-width="3" class="opacity-0 transition-opacity" />
+
+          <!-- Wire 5: Node 4 (Google Flow) -> Node 6 (Auto-Server Vault) -->
+          <path id="wire-4-6" d="M 1205 295 C 1205 340, 1205 360, 1205 405" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-4-6-glow" d="M 1205 295 C 1205 340, 1205 360, 1205 405" fill="none" stroke="url(#grad-to-emerald)" stroke-width="3" class="opacity-0 transition-opacity" />
+
+          <!-- Wire 6: Node 5 (ElevenLabs) -> Node 6 (Auto-Server Vault) -->
+          <path id="wire-5-6" d="M 1025 515 C 1055 515, 1055 515, 1075 515" fill="none" stroke="#2D3348" stroke-width="2.5" />
+          <path id="wire-5-6-glow" d="M 1025 515 C 1055 515, 1055 515, 1075 515" fill="none" stroke="#10B981" stroke-width="3" class="opacity-0 transition-opacity" />
+        </svg>
+
+        <!-- ================================================================= -->
+        <!-- NODE 1: TRIGGER — MASTER BRIEF & SEED INPUT                       -->
+        <!-- ================================================================= -->
+        <div id="node-card-node1" onclick="selectNode('node1')" class="node-card absolute left-[15px] top-[75px] w-[285px] bg-nodecard border border-wireborder hover:border-cyanaccent/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Output Port -->
+          <span class="w-3 h-3 rounded-full bg-cyanaccent border-2 border-voidbg absolute -right-1.5 top-[133px]"></span>
+
+          <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-wireborder">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-cyanaccent/15 text-cyan-300 font-mono text-[10px] font-bold">01 // TRIGGER</span>
+              <h3 class="font-display font-bold text-xs text-white">Master Brief & Seed</h3>
+            </div>
+            <span id="status-node1" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <div class="space-y-2.5" onclick="event.stopPropagation()">
+            <div>
+              <label class="text-[10px] font-mono uppercase text-zinc-400 block mb-1">Master Creative Prompt</label>
+              <textarea id="input-master-brief" rows="4" class="w-full bg-voidbg border border-wireborder rounded-xl p-2.5 text-xs text-zinc-100 leading-relaxed focus:outline-none focus:border-cyanaccent resize-none">Cyberpunk courier Kael stands on a rain-soaked Neo-Shibuya overpass at midnight, holding an encrypted memory core while aerial searchlights sweep the fog.</textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-mono uppercase text-zinc-400 block mb-1">Aspect Ratio</label>
+                <select id="input-aspect-ratio" class="w-full bg-voidbg border border-wireborder rounded-lg px-2 py-1.5 text-xs font-mono text-zinc-200">
+                  <option value="16:9">16:9 Cinema</option>
+                  <option value="9:16">9:16 Vertical</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-mono uppercase text-zinc-400 block mb-1">Target Shots</label>
+                <select id="input-shot-count" class="w-full bg-voidbg border border-wireborder rounded-lg px-2 py-1.5 text-xs font-mono text-zinc-200">
+                  <option value="3">3 Beats</option>
+                  <option value="4">4 Beats</option>
+                  <option value="2">2 Beats</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- NODE 2: LLM ORCHESTRATOR (Claude 3.7 / Gemini 2.5 / GPT-4o)       -->
+        <!-- ================================================================= -->
+        <div id="node-card-node2" onclick="selectNode('node2')" class="node-card absolute left-[380px] top-[65px] w-[290px] bg-nodecard border border-wireborder hover:border-violetaccent/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Input & Output Ports -->
+          <span class="w-3 h-3 rounded-full bg-cyanaccent border-2 border-voidbg absolute -left-1.5 top-[143px]"></span>
+          <span class="w-3 h-3 rounded-full bg-amberaccent border-2 border-voidbg absolute -right-1.5 top-[108px]" title="Visual Prompt Stream"></span>
+          <span class="w-3 h-3 rounded-full bg-roseaccent border-2 border-voidbg absolute -right-1.5 top-[198px]" title="Dialogue Script Stream"></span>
+
+          <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-wireborder">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-violetaccent/15 text-violet-300 font-mono text-[10px] font-bold">02 // AGENT</span>
+              <h3 class="font-display font-bold text-xs text-white">LLM Orchestrator</h3>
+            </div>
+            <span id="status-node2" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <!-- Model Selector Pills -->
+          <div class="flex items-center gap-1 bg-voidbg p-1 rounded-xl border border-wireborder mb-2.5" onclick="event.stopPropagation()">
+            <button onclick="setOrchestratorModel('Claude 3.7 Sonnet', this)" class="orch-model-btn flex-1 py-1 rounded-lg text-[10px] font-mono font-semibold bg-violetaccent/20 text-violet-200 border border-violetaccent/40">Claude 3.7</button>
+            <button onclick="setOrchestratorModel('Gemini 2.5 Pro', this)" class="orch-model-btn flex-1 py-1 rounded-lg text-[10px] font-mono text-zinc-400 hover:text-zinc-200">Gemini 2.5</button>
+            <button onclick="setOrchestratorModel('GPT-4o Studio', this)" class="orch-model-btn flex-1 py-1 rounded-lg text-[10px] font-mono text-zinc-400 hover:text-zinc-200">GPT-4o</button>
+          </div>
+
+          <!-- Live Structured Shot Beats Output -->
+          <div class="bg-voidbg border border-wireborder rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+              <span>STRUCTURED SHOT JSON</span>
+              <span id="node2-beat-badge" class="text-violet-300">0 Beats</span>
+            </div>
+            <div id="node2-output-preview" class="font-mono text-[10px] text-zinc-300 space-y-1 max-h-[125px] overflow-y-auto leading-relaxed">
+              <p class="text-zinc-500 italic">Awaiting pipeline execution to decompose brief into visual prompts, camera rigs & dialogue...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- NODE 3: HIGGSFIELD AI — KEYFRAME & SOUL ID                        -->
+        <!-- ================================================================= -->
+        <div id="node-card-node3" onclick="selectNode('node3')" class="node-card absolute left-[755px] top-[25px] w-[270px] bg-nodecard border border-wireborder hover:border-amberaccent/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Input & Output Ports -->
+          <span class="w-3 h-3 rounded-full bg-amberaccent border-2 border-voidbg absolute -left-1.5 top-[113px]"></span>
+          <span class="w-3 h-3 rounded-full bg-sky-400 border-2 border-voidbg absolute -right-1.5 top-[113px]"></span>
+
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wireborder">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-amberaccent/15 text-amber-300 font-mono text-[10px] font-bold">03 // HIGGSFIELD</span>
+              <h3 class="font-display font-bold text-xs text-white">Soul ID & Keyframes</h3>
+            </div>
+            <span id="status-node3" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <!-- Locked Cinema Tokens -->
+          <div class="flex flex-wrap gap-1 mb-2.5">
+            <span class="px-2 py-0.5 rounded bg-voidbg border border-wireborder font-mono text-[9px] text-amber-300">35mm Anamorphic</span>
+            <span class="px-2 py-0.5 rounded bg-voidbg border border-wireborder font-mono text-[9px] text-zinc-300">Kodak Vision3</span>
+            <span class="px-2 py-0.5 rounded bg-voidbg border border-wireborder font-mono text-[9px] text-emerald-300">SoulID: Locked</span>
+          </div>
+
+          <!-- Generated Keyframe Thumbnails Grid -->
+          <div id="node3-keyframes-grid" class="grid grid-cols-3 gap-1.5 bg-voidbg border border-wireborder rounded-xl p-2 min-h-[115px]">
+            <div class="rounded-lg bg-nodeelevated/60 border border-dashed border-wireborder flex flex-col items-center justify-center p-1 text-center">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-zinc-600 mb-1"></i>
+              <span class="font-mono text-[9px] text-zinc-500">KF_01</span>
+            </div>
+            <div class="rounded-lg bg-nodeelevated/60 border border-dashed border-wireborder flex flex-col items-center justify-center p-1 text-center">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-zinc-600 mb-1"></i>
+              <span class="font-mono text-[9px] text-zinc-500">KF_02</span>
+            </div>
+            <div class="rounded-lg bg-nodeelevated/60 border border-dashed border-wireborder flex flex-col items-center justify-center p-1 text-center">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-zinc-600 mb-1"></i>
+              <span class="font-mono text-[9px] text-zinc-500">KF_03</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- NODE 4: GOOGLE FLOW — SCENE MOTION ENGINE                         -->
+        <!-- ================================================================= -->
+        <div id="node-card-node4" onclick="selectNode('node4')" class="node-card absolute left-[1075px] top-[25px] w-[250px] bg-nodecard border border-wireborder hover:border-sky-400/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Input & Output Ports -->
+          <span class="w-3 h-3 rounded-full bg-sky-400 border-2 border-voidbg absolute -left-1.5 top-[113px]"></span>
+          <span class="w-3 h-3 rounded-full bg-emeraldaccent border-2 border-voidbg absolute left-[128px] -bottom-1.5"></span>
+
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wireborder">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-[10px] font-bold">04 // FLOW</span>
+              <h3 class="font-display font-bold text-xs text-white">Scene Motion</h3>
+            </div>
+            <span id="status-node4" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <!-- Simulated Video Clip Monitor -->
+          <div id="node4-video-preview" class="rounded-xl bg-voidbg border border-wireborder p-2.5 space-y-2">
+            <div class="h-24 rounded-lg bg-gradient-to-br from-slate-900 via-sky-950/40 to-violet-950/40 border border-wireborder flex flex-col items-center justify-center text-center p-2 relative overflow-hidden">
+              <i data-lucide="clapperboard" class="w-5 h-5 text-sky-400 mb-1"></i>
+              <span id="node4-clip-label" class="font-mono text-[10px] text-zinc-300">Veo-3 Motion Queue</span>
+              <span id="node4-motion-vector" class="font-mono text-[9px] text-sky-300/80 mt-0.5">Dolly Push-In • 24fps</span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+              <span id="node4-clip-count">0 Clips Rendered</span>
+              <span class="text-sky-300">MP4 / H.265</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- NODE 5: ELEVENLABS — VOICE & SFX SYNTHESIZER                      -->
+        <!-- ================================================================= -->
+        <div id="node-card-node5" onclick="selectNode('node5')" class="node-card absolute left-[755px] top-[385px] w-[270px] bg-nodecard border border-wireborder hover:border-roseaccent/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Input & Output Ports -->
+          <span class="w-3 h-3 rounded-full bg-roseaccent border-2 border-voidbg absolute -left-1.5 top-[88px]"></span>
+          <span class="w-3 h-3 rounded-full bg-emeraldaccent border-2 border-voidbg absolute -right-1.5 top-[128px]"></span>
+
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wireborder">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-roseaccent/15 text-rose-300 font-mono text-[10px] font-bold">05 // 11LABS</span>
+              <h3 class="font-display font-bold text-xs text-white">Voice & SFX Synth</h3>
+            </div>
+            <span id="status-node5" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <div class="space-y-2" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400">
+              <span>VOICE: KAEL (BARITONE)</span>
+              <span class="text-rose-300">MULTILINGUAL V2</span>
+            </div>
+
+            <!-- Interactive Waveform Strip -->
+            <div class="p-2.5 rounded-xl bg-voidbg border border-wireborder space-y-2">
+              <div class="flex items-center gap-2">
+                <button id="node5-play-btn" onclick="toggleNodeAudioPlay()" class="w-7 h-7 rounded-full bg-roseaccent text-white flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
+                  <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                </button>
+                <div id="node5-eq-bars" class="flex-1 h-7 flex items-center gap-0.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+              <p id="node5-dialogue-text" class="font-mono text-[10px] text-zinc-300 line-clamp-2">
+                "They told me memories couldn't cross the firewall..."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- NODE 6: AUTO-SERVER VAULT & WEBHOOK PUBLISHER                     -->
+        <!-- ================================================================= -->
+        <div id="node-card-node6" onclick="selectNode('node6')" class="node-card absolute left-[1075px] top-[405px] w-[250px] bg-nodecard border border-wireborder hover:border-emeraldaccent/70 rounded-2xl p-3.5 z-10 cursor-pointer transition-all shadow-xl">
+          <!-- Input Ports -->
+          <span class="w-3 h-3 rounded-full bg-emeraldaccent border-2 border-voidbg absolute left-[128px] -top-1.5"></span>
+          <span class="w-3 h-3 rounded-full bg-emeraldaccent border-2 border-voidbg absolute -left-1.5 top-[108px]"></span>
+
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wireborder">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-emeraldaccent/15 text-emerald-300 font-mono text-[10px] font-bold">06 // VAULT</span>
+              <h3 class="font-display font-bold text-xs text-white">Auto-Server Sync</h3>
+            </div>
+            <span id="status-node6" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">IDLE</span>
+          </div>
+
+          <div class="bg-voidbg border border-wireborder rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between font-mono text-[10px]">
+              <span class="text-zinc-400">CDN TARGET</span>
+              <span class="text-emerald-300">cdn.mlaistudio.local</span>
+            </div>
+            <div id="node6-saved-list" class="space-y-1 font-mono text-[10px] text-zinc-300 max-h-[82px] overflow-y-auto">
+              <div class="text-zinc-500">Auto-saves .json, .png, .mp4 & .mp3 links on run</div>
+            </div>
+            <button onclick="event.stopPropagation(); openVaultDrawer();" class="w-full py-1.5 rounded-lg bg-emeraldaccent/15 hover:bg-emeraldaccent/25 border border-emeraldaccent/40 text-emerald-300 font-mono text-[10px] font-semibold transition-colors">
+              Open Full Server Vault →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- RIGHT-HAND NODE INSPECTOR & BACKEND ADAPTER DRAWER                    -->
+    <!-- ===================================================================== -->
+    <aside class="w-full xl:w-[410px] bg-nodecard border-t xl:border-t-0 xl:border-l border-wireborder flex flex-col justify-between shrink-0">
+      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[calc(100vh-92px)]">
+        
+        <!-- Inspector Header -->
+        <div class="flex items-center justify-between border-b border-wireborder pb-3">
+          <div>
+            <span id="inspector-node-badge" class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-violetaccent/15 text-violet-300 border border-violetaccent/30">NODE 02 // AGENT</span>
+            <h2 id="inspector-node-title" class="font-display font-bold text-base text-white mt-1.5">LLM Orchestrator</h2>
+          </div>
+          <span id="inspector-node-provider" class="font-mono text-[11px] text-zinc-400">Claude 3.7 Sonnet</span>
+        </div>
+
+        <!-- Inspector Sub-Tabs -->
+        <div class="grid grid-cols-3 gap-1 bg-voidbg p-1 rounded-xl border border-wireborder">
+          <button onclick="switchInspectorTab('prompt', this)" class="insp-tab-btn py-1.5 rounded-lg text-xs font-medium bg-nodeelevated text-white">System Prompt</button>
+          <button onclick="switchInspectorTab('backend', this)" class="insp-tab-btn py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200">Backend Hook</button>
+          <button onclick="switchInspectorTab('io', this)" class="insp-tab-btn py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200">Live JSON I/O</button>
+        </div>
+
+        <!-- SUB-TAB 1: EDITABLE SYSTEM PROMPT / TEMPLATE -->
+        <div id="insp-panel-prompt" class="insp-panel space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-mono uppercase text-zinc-400">Stage Prompt / Directive Template</label>
+            <button onclick="saveNodeConfig()" class="text-[11px] font-mono text-cyan-300 hover:underline">Save Template</button>
+          </div>
+          <textarea id="inspector-system-prompt" rows="8" class="w-full bg-voidbg border border-wireborder rounded-xl p-3 font-mono text-xs text-zinc-200 leading-relaxed focus:outline-none focus:border-cyanaccent"></textarea>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">
+            This template governs how this node transforms incoming upstream JSON before dispatching payloads to downstream nodes.
+          </p>
+        </div>
+
+        <!-- SUB-TAB 2: BACKEND API HOOK CONFIGURATION -->
+        <div id="insp-panel-backend" class="insp-panel hidden space-y-3">
+          <div>
+            <label class="text-[11px] font-mono uppercase text-zinc-400 block mb-1">Backend Endpoint URL</label>
+            <div class="flex gap-2">
+              <select id="inspector-http-method" class="bg-voidbg border border-wireborder rounded-xl px-2.5 py-2 font-mono text-xs text-emerald-300">
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+              </select>
+              <input id="inspector-endpoint-url" type="text" class="flex-1 bg-voidbg border border-wireborder rounded-xl px-3 py-2 font-mono text-xs text-sky-300 focus:outline-none focus:border-cyanaccent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-mono uppercase text-zinc-400 block mb-1">Provider Auth Header Key</label>
+            <input id="inspector-auth-env" type="text" class="w-full bg-voidbg border border-wireborder rounded-xl px-3 py-2 font-mono text-xs text-zinc-300" />
+          </div>
+
+          <div>
+            <label class="text-[11px] font-mono uppercase text-zinc-400 block mb-1">REST Payload Schema (For Backend Integration)</label>
+            <pre id="inspector-schema-preview" class="bg-voidbg border border-wireborder rounded-xl p-3 font-mono text-[11px] text-zinc-300 overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <button onclick="saveNodeConfig()" class="w-full py-2 rounded-xl bg-cyanaccent/20 hover:bg-cyanaccent/30 border border-cyanaccent/40 text-cyan-200 text-xs font-semibold transition-colors">
+            Update Backend Adapter Config
+          </button>
+        </div>
+
+        <!-- SUB-TAB 3: LIVE INPUT & OUTPUT JSON -->
+        <div id="insp-panel-io" class="insp-panel hidden space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-mono uppercase text-zinc-400">Upstream Input JSON</span>
+              <button onclick="copyJSONBox('inspector-input-json')" class="text-[10px] font-mono text-cyan-300 hover:underline">Copy</button>
+            </div>
+            <pre id="inspector-input-json" class="bg-voidbg border border-wireborder rounded-xl p-3 font-mono text-[11px] text-zinc-300 max-h-40 overflow-auto"></pre>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-mono uppercase text-zinc-400">Node Output JSON</span>
+              <button onclick="copyJSONBox('inspector-output-json')" class="text-[10px] font-mono text-emerald-300 hover:underline">Copy</button>
+            </div>
+            <pre id="inspector-output-json" class="bg-voidbg border border-wireborder rounded-xl p-3 font-mono text-[11px] text-emerald-200 max-h-52 overflow-auto"></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Quick Action -->
+      <div class="p-4 border-t border-wireborder bg-voidbg/60">
+        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2">
+          <span>ADAPTER ARCHITECTURE</span>
+          <span class="text-emerald-400">EngineAdapters Ready</span>
+        </div>
+        <p class="text-[11px] text-zinc-400">
+          Swap mock generators in <code class="text-zinc-200 font-mono">EngineAdapters</code> with <code class="text-cyan-300 font-mono">fetch()</code> calls when your server API goes live.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SERVER VAULT MODAL / DRAWER (Prompts, Images, Videos, Audio & URLs)     -->
+  <!-- ======================================================================= -->
+  <div id="server-vault-drawer" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-nodecard border border-wireborder rounded-2xl max-w-6xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-wireborder flex flex-wrap items-center justify-between gap-3 bg-nodeelevated/50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emeraldaccent/15 border border-emeraldaccent/40 flex items-center justify-center text-emerald-300">
+            <i data-lucide="database" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-white">Auto-Server Vault & Multi-Modal Asset Links</h2>
+            <p class="text-[11px] font-mono text-zinc-400">Persisted in localStorage & portable via GitHub Repo JSON</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="exportRepoJSON()" class="px-3 py-1.5 rounded-xl bg-voidbg hover:bg-zinc-900 border border-wireborder text-xs font-medium text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Export Repo JSON
+          </button>
+          <button onclick="closeVaultDrawer()" class="p-2 rounded-xl bg-voidbg hover:bg-zinc-800 border border-wireborder text-zinc-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="px-5 py-3 border-b border-wireborder flex flex-wrap items-center justify-between gap-3 bg-voidbg/50">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setVaultFilter('all', this)" class="vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-cyanaccent text-voidbg font-semibold">All Assets</button>
+          <button onclick="setVaultFilter('prompt', this)" class="vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-nodecard border border-wireborder text-zinc-300 hover:text-white">Prompts / JSON</button>
+          <button onclick="setVaultFilter('image', this)" class="vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-nodecard border border-wireborder text-zinc-300 hover:text-white">Images (.png)</button>
+          <button onclick="setVaultFilter('video', this)" class="vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-nodecard border border-wireborder text-zinc-300 hover:text-white">Videos (.mp4)</button>
+          <button onclick="setVaultFilter('audio', this)" class="vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-nodecard border border-wireborder text-zinc-300 hover:text-white">Audio (.mp3)</button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5"></i>
+          <input id="vault-search" type="text" oninput="renderVaultCards()" placeholder="Search server links or prompts..." class="w-full bg-nodecard border border-wireborder rounded-xl pl-8 pr-3 py-1.5 text-xs text-zinc-100 focus:outline-none focus:border-cyanaccent" />
+        </div>
+      </div>
+
+      <!-- Vault Cards Container -->
+      <div id="vault-cards-container" class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 flex-1">
+        <!-- Rendered dynamically -->
+      </div>
     </div>
   </div>
 
-  <h1>Terminal Interface</h1>
-  <p>Click the floating pill button in the top-right corner to pick any theme.</p>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-nodeelevated border border-cyanaccent/50 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs font-medium">
+      <i data-lucide="sparkles" class="w-4 h-4 text-cyanaccent"></i>
+      <span id="toast-msg">Pipeline Updated</span>
+    </div>
+  </div>
 
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT ARCHITECTURE: EngineAdapters & PipelineRunner                -->
+  <!-- ======================================================================= -->
   <script>
-    const palettes = {
-      dark:     { bg: '#08090c', text: '#f3f4f6', isLight: false },
-      light:    { bg: '#f3f4f6', text: '#08090c', isLight: true  },
-      maroon:   { bg: '#2b090c', text: '#f3f4f6', isLight: false },
-      navy:     { bg: '#09152b', text: '#f3f4f6', isLight: false },
-      forest:   { bg: '#092b16', text: '#f3f4f6', isLight: false },
-      plum:     { bg: '#22092b', text: '#f3f4f6', isLight: false },
-      slate:    { bg: '#1e293b', text: '#f8fafc', isLight: false },
-      espresso: { bg: '#23170f', text: '#f5ebe0', isLight: false },
-      matrix:   { bg: '#050f05', text: '#4ade80', isLight: false },
-      amber:    { bg: '#140c02', text: '#fbbf24', isLight: false },
-      sepia:    { bg: '#f4ecd8', text: '#433422', isLight: true  },
-      mint:     { bg: '#ecfdf5', text: '#064e3b', isLight: true  },
-      sky:      { bg: '#f0f9ff', text: '#0c4a6e', isLight: true  }
+    /**
+     * =========================================================================
+     * 1. GLOBAL CONFIGURATION & NODE STATE REGISTRY
+     * =========================================================================
+     */
+    const VAULT_STORAGE_KEY = 'mlaistudio_vault_v1';
+    let isLiveBackendMode = false;
+    let selectedNodeId = 'node2';
+    let currentVaultFilter = 'all';
+    let isAudioPlaying = false;
+    let selectedOrchestratorModel = 'Claude 3.7 Sonnet';
+
+    // Master Automation Presets
+    const PIPELINE_PRESETS = {
+      trailer: {
+        brief: "Cyberpunk courier Kael stands on a rain-soaked Neo-Shibuya overpass at midnight, holding an encrypted memory core while aerial searchlights sweep the fog.",
+        aspect: "16:9",
+        shots: "3"
+      },
+      microdrama: {
+        brief: "Vertical 9:16 high-tension thriller: A hacker inside a neon-lit elevator realizes the building's AI has locked all floors while footsteps approach outside.",
+        aspect: "9:16",
+        shots: "3"
+      },
+      comic: {
+        brief: "Graphic novel noir panel sequence: Detective Vance lights a cigarette under a flickering hologram billboard as rain turns into silver ink streaks.",
+        aspect: "16:9",
+        shots: "2"
+      }
     };
 
-    const customColors = [
-      'maroon', 'navy', 'forest', 'plum', 'slate',
-      'espresso', 'matrix', 'amber', 'sepia', 'mint', 'sky'
+    // Node Registry: Holds System Prompts, Backend Webhook Endpoints, and Live I/O JSON
+    const NodeRegistry = {
+      node1: {
+        id: 'node1',
+        badge: 'NODE 01 // TRIGGER',
+        title: 'Master Brief & Seed Input',
+        provider: 'User / Webhook Trigger',
+        method: 'POST',
+        endpoint: 'https://api.mlaistudio.local/v1/trigger/brief',
+        authEnv: 'MLAISTUDIO_WEBHOOK_SECRET',
+        systemPrompt: 'Accept master creative brief, enforce continuity seed, and emit normalized TriggerPayload JSON to LLM Orchestrator.',
+        schema: { master_brief: 'string', aspect_ratio: '16:9 | 9:16', target_shots: 'number', seed: 'number' },
+        inputJSON: { source: 'MLAISTUDIO Trigger', timestamp: new Date().toISOString() },
+        outputJSON: { status: 'Ready to emit brief' }
+      },
+      node2: {
+        id: 'node2',
+        badge: 'NODE 02 // AGENT',
+        title: 'LLM Orchestrator',
+        provider: 'Claude 3.7 Sonnet',
+        method: 'POST',
+        endpoint: 'https://api.mlaistudio.local/v1/llm/orchestrate',
+        authEnv: 'ANTHROPIC_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY',
+        systemPrompt: 'You are a Cinema Showrunner AI inside MLAISTUDIO. Decompose the incoming master_brief into structured JSON shot beats. For each beat, output: beat_id, visual_prompt, camera_rig (lens + movement), and character_dialogue for ElevenLabs.',
+        schema: { model: 'claude-3-7-sonnet | gemini-2.5-pro | gpt-4o', brief: 'string', shot_count: 'number' },
+        inputJSON: { waiting_for: 'node1' },
+        outputJSON: { beats: [] }
+      },
+      node3: {
+        id: 'node3',
+        badge: 'NODE 03 // HIGGSFIELD',
+        title: 'Higgsfield Keyframe & Soul ID',
+        provider: 'Higgsfield AI API',
+        method: 'POST',
+        endpoint: 'https://api.higgsfield.ai/v1/generations/keyframe',
+        authEnv: 'HF_API_SECRET',
+        systemPrompt: 'Inject canonical Soul ID character lock tokens + 35mm Anamorphic Kodak Vision3 LUT parameters into each beat visual_prompt and render high-res keyframe stills.',
+        schema: { soul_id: 'kael_v2_locked', lens_preset: '35mm_anamorphic', prompts: 'string[]' },
+        inputJSON: { waiting_for: 'node2' },
+        outputJSON: { keyframes: [] }
+      },
+      node4: {
+        id: 'node4',
+        badge: 'NODE 04 // FLOW',
+        title: 'Google Flow Scene Motion',
+        provider: 'Google Veo / Flow Engine',
+        method: 'POST',
+        endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/veo-3:generateVideo',
+        authEnv: 'GEMINI_API_KEY',
+        systemPrompt: 'Animate incoming Higgsfield keyframe URLs using camera_rig motion vectors (Dolly Push-In, FPV Orbit, Handheld Track) at 24fps.',
+        schema: { keyframe_urls: 'string[]', motion_vectors: 'string[]', fps: 24 },
+        inputJSON: { waiting_for: 'node3' },
+        outputJSON: { video_clips: [] }
+      },
+      node5: {
+        id: 'node5',
+        badge: 'NODE 05 // 11LABS',
+        title: 'ElevenLabs Voice & SFX Synth',
+        provider: 'ElevenLabs Multilingual v2',
+        method: 'POST',
+        endpoint: 'https://api.elevenlabs.io/v1/text-to-speech/el_kael_99',
+        authEnv: 'XI_API_KEY',
+        systemPrompt: 'Synthesize multi-character dialogue lines with stability=0.68, clarity=0.85, plus atmospheric rain & cyberpunk sub-bass SFX layer.',
+        schema: { voice_id: 'el_kael_99', dialogue_lines: 'string[]', output_format: 'mp3_44100_128' },
+        inputJSON: { waiting_for: 'node2' },
+        outputJSON: { audio_tracks: [] }
+      },
+      node6: {
+        id: 'node6',
+        badge: 'NODE 06 // VAULT',
+        title: 'Auto-Server Vault & Webhook',
+        provider: 'MLAISTUDIO S3 / R2 Storage Adapter',
+        method: 'POST',
+        endpoint: 'https://cdn.mlaistudio.local/api/v1/assets/batch-save',
+        authEnv: 'VAULT_STORAGE_TOKEN',
+        systemPrompt: 'Persist all generated prompt texts (.json/.txt), keyframes (.png), video clips (.mp4), and voice tracks (.mp3) with deterministic CDN URLs.',
+        schema: { project_slug: 'string', assets: 'VaultAsset[]', webhook_callback: 'url' },
+        inputJSON: { waiting_for: 'node4 & node5' },
+        outputJSON: { saved_urls: [] }
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. ENGINE ADAPTERS (MODULAR LAYER FOR EASY BACKEND MIGRATION)
+     * =========================================================================
+     * To connect a real backend later:
+     * Toggle `isLiveBackendMode = true` and replace the mock return blocks inside
+     * each adapter method with `await fetch(NodeRegistry.nodeX.endpoint, ...)`
+     */
+    const EngineAdapters = {
+      async runLLMOrchestrator(triggerData) {
+        if (isLiveBackendMode) {
+          // Example hook for live backend integration:
+          // const res = await fetch(NodeRegistry.node2.endpoint, { method: 'POST', body: JSON.stringify(triggerData) });
+          // return await res.json();
+        }
+        await sleep(950);
+        const count = parseInt(triggerData.target_shots, 10) || 3;
+        const cameras = [
+          '35mm Anamorphic • Slow Dolly Push-In',
+          '50mm f/1.4 Prime • Handheld Tracking',
+          '24mm Wide • FPV Drone Orbit Reveal',
+          '85mm Telephoto • Crane Boom Up'
+        ];
+        const dialogues = [
+          "They told me memories couldn't be smuggled across the firewall.",
+          "Every neon shadow in Neo-Shibuya hides a tracker.",
+          "They forgot I was the architect who built the gate.",
+          "Upload complete. Let the city burn."
+        ];
+
+        const beats = Array.from({ length: count }, (_, idx) => ({
+          beat_id: `BEAT_0${idx + 1}`,
+          visual_prompt: `[Shot ${idx + 1} | ${triggerData.aspect_ratio}] ${triggerData.master_brief} — ${cameras[idx % cameras.length]}`,
+          camera_rig: cameras[idx % cameras.length],
+          dialogue: dialogues[idx % dialogues.length]
+        }));
+
+        return {
+          model_used: selectedOrchestratorModel,
+          seed: triggerData.seed,
+          aspect_ratio: triggerData.aspect_ratio,
+          beats
+        };
+      },
+
+      async runHiggsfieldKeyframes(llmOutput) {
+        await sleep(1050);
+        const gradients = [
+          'from-cyan-900 via-slate-900 to-violet-950',
+          'from-amber-900/80 via-zinc-900 to-indigo-950',
+          'from-emerald-900/70 via-slate-900 to-rose-950',
+          'from-purple-900 via-slate-950 to-cyan-950'
+        ];
+        const keyframes = llmOutput.beats.map((b, i) => ({
+          beat_id: b.beat_id,
+          soul_id: 'kael_v2_locked',
+          lens: b.camera_rig,
+          image_url: `https://cdn.mlaistudio.local/images/kf_0${i + 1}_seed${llmOutput.seed}.png`,
+          gradient: gradients[i % gradients.length],
+          prompt_used: b.visual_prompt
+        }));
+        return { keyframes };
+      },
+
+      async runGoogleFlowMotion(higgsfieldOutput) {
+        await sleep(1100);
+        const video_clips = higgsfieldOutput.keyframes.map((kf, i) => ({
+          clip_id: `CLIP_0${i + 1}`,
+          source_keyframe: kf.image_url,
+          motion_vector: kf.lens,
+          duration_sec: 5,
+          fps: 24,
+          video_url: `https://cdn.mlaistudio.local/videos/flow_shot_0${i + 1}_seed${Date.now().toString().slice(-4)}.mp4`
+        }));
+        return { video_clips };
+      },
+
+      async runElevenLabsVoice(llmOutput) {
+        await sleep(900);
+        const fullScript = llmOutput.beats.map(b => b.dialogue).join(' ');
+        const audio_tracks = [
+          {
+            track_id: 'VOX_KAEL_01',
+            voice: 'Kael — Gravelly Cyberpunk Baritone',
+            script: fullScript,
+            duration: '00:08',
+            audio_url: `https://cdn.mlaistudio.local/audio/kael_master_vo_${Date.now().toString().slice(-4)}.mp3`
+          }
+        ];
+        return { audio_tracks };
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. AUTONOMOUS PIPELINE RUNNER (DAG EXECUTION ENGINE)
+     * =========================================================================
+     */
+    const PipelineRunner = {
+      isRunning: false,
+      timerHandle: null,
+      startTime: 0,
+
+      async execute() {
+        if (this.isRunning) return;
+        this.isRunning = true;
+        this.resetVisualsOnly();
+
+        const execBtn = document.getElementById('execute-btn');
+        execBtn.disabled = true;
+        execBtn.classList.add('opacity-70', 'cursor-not-allowed');
+        document.getElementById('execute-btn-text').textContent = 'Running Autonomous DAG...';
+
+        this.startTime = performance.now();
+        this.timerHandle = setInterval(() => {
+          const elapsed = ((performance.now() - this.startTime) / 1000).toFixed(1);
+          document.getElementById('pipeline-timer').textContent = `${elapsed}s`;
+        }, 100);
+
+        try {
+          // STEP 1: TRIGGER NODE
+          this.setProgress(12, 'STEP 1/5: Capturing Master Brief & Continuity Seed...');
+          this.setNodeState('node1', 'RUNNING');
+          const triggerPayload = {
+            master_brief: document.getElementById('input-master-brief').value.trim(),
+            aspect_ratio: document.getElementById('input-aspect-ratio').value,
+            target_shots: document.getElementById('input-shot-count').value,
+            seed: Math.floor(100000 + Math.random() * 900000)
+          };
+          NodeRegistry.node1.outputJSON = triggerPayload;
+          await sleep(400);
+          this.setNodeState('node1', 'COMPLETED');
+          this.activateWire('wire-1-2-glow');
+
+          // STEP 2: LLM ORCHESTRATOR
+          this.setProgress(32, `STEP 2/5: ${selectedOrchestratorModel} decomposing script into JSON beats...`);
+          this.setNodeState('node2', 'RUNNING');
+          NodeRegistry.node2.inputJSON = triggerPayload;
+          const llmOutput = await EngineAdapters.runLLMOrchestrator(triggerPayload);
+          NodeRegistry.node2.outputJSON = llmOutput;
+          this.renderNode2Preview(llmOutput);
+          this.setNodeState('node2', 'COMPLETED');
+
+          // Fork wires to Visual Branch (Node 3) & Parallel Audio Branch (Node 5)
+          this.activateWire('wire-2-3-glow');
+          this.activateWire('wire-2-5-glow');
+
+          // STEP 3 & 5 IN PARALLEL: HIGGSFIELD KEYFRAMES + ELEVENLABS VOICE
+          this.setProgress(58, 'STEP 3/5: Parallel execution — Higgsfield Keyframes + ElevenLabs Voice...');
+          this.setNodeState('node3', 'RUNNING');
+          this.setNodeState('node5', 'RUNNING');
+          NodeRegistry.node3.inputJSON = { beats: llmOutput.beats };
+          NodeRegistry.node5.inputJSON = { dialogues: llmOutput.beats.map(b => b.dialogue) };
+
+          const [higgsfieldOutput, elevenLabsOutput] = await Promise.all([
+            EngineAdapters.runHiggsfieldKeyframes(llmOutput),
+            EngineAdapters.runElevenLabsVoice(llmOutput)
+          ]);
+
+          NodeRegistry.node3.outputJSON = higgsfieldOutput;
+          NodeRegistry.node5.outputJSON = elevenLabsOutput;
+          this.renderNode3Keyframes(higgsfieldOutput);
+          this.renderNode5Audio(elevenLabsOutput);
+          this.setNodeState('node3', 'COMPLETED');
+          this.setNodeState('node5', 'COMPLETED');
+
+          // STEP 4: GOOGLE FLOW SCENE MOTION
+          this.activateWire('wire-3-4-glow');
+          this.setProgress(80, 'STEP 4/5: Google Flow rendering animated video shot clips...');
+          this.setNodeState('node4', 'RUNNING');
+          NodeRegistry.node4.inputJSON = higgsfieldOutput;
+          const flowOutput = await EngineAdapters.runGoogleFlowMotion(higgsfieldOutput);
+          NodeRegistry.node4.outputJSON = flowOutput;
+          this.renderNode4Video(flowOutput);
+          this.setNodeState('node4', 'COMPLETED');
+
+          // STEP 6: AUTO-SERVER VAULT & WEBHOOK SYNC
+          this.activateWire('wire-4-6-glow');
+          this.activateWire('wire-5-6-glow');
+          this.setProgress(95, 'STEP 5/5: Auto-saving prompts, keyframes, videos & audio to Server Vault...');
+          this.setNodeState('node6', 'RUNNING');
+          NodeRegistry.node6.inputJSON = {
+            prompts: llmOutput.beats.length,
+            keyframes: higgsfieldOutput.keyframes.length,
+            videos: flowOutput.video_clips.length,
+            audio: elevenLabsOutput.audio_tracks.length
+          };
+
+          const savedBatch = autoSavePipelineToVault(triggerPayload, llmOutput, higgsfieldOutput, flowOutput, elevenLabsOutput);
+          NodeRegistry.node6.outputJSON = { saved_count: savedBatch.length, assets: savedBatch };
+          this.renderNode6Saved(savedBatch);
+          await sleep(450);
+          this.setNodeState('node6', 'COMPLETED');
+
+          this.setProgress(100, `PIPELINE COMPLETE — ${savedBatch.length} multi-modal assets synced to Server Vault`);
+          selectNode(selectedNodeId); // Refresh inspector JSON if open
+          showToast(`Autonomous Pipeline complete! ${savedBatch.length} assets saved.`);
+
+        } catch (err) {
+          console.error(err);
+          this.setProgress(0, 'PIPELINE ERROR — Check console or adapter config');
+        } finally {
+          clearInterval(this.timerHandle);
+          this.isRunning = false;
+          execBtn.disabled = false;
+          execBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+          document.getElementById('execute-btn-text').textContent = 'Execute Autonomous Pipeline';
+        }
+      },
+
+      reset() {
+        if (this.isRunning) return;
+        this.resetVisualsOnly();
+        this.setProgress(0, 'PIPELINE IDLE — Ready for autonomous multi-agent execution');
+        document.getElementById('pipeline-timer').textContent = '00.0s';
+        showToast('Pipeline nodes reset to IDLE');
+      },
+
+      resetVisualsOnly() {
+        ['node1', 'node2', 'node3', 'node4', 'node5', 'node6'].forEach(id => this.setNodeState(id, 'IDLE'));
+        ['wire-1-2-glow', 'wire-2-3-glow', 'wire-3-4-glow', 'wire-2-5-glow', 'wire-4-6-glow', 'wire-5-6-glow'].forEach(w => {
+          const el = document.getElementById(w);
+          if (el) el.classList.add('opacity-0');
+          if (el) el.classList.remove('wire-active');
+        });
+      },
+
+      setNodeState(nodeId, state) {
+        const card = document.getElementById(`node-card-${nodeId}`);
+        const badge = document.getElementById(`status-${nodeId}`);
+        if (!card || !badge) return;
+
+        card.classList.remove('node-running', 'node-completed');
+        if (state === 'RUNNING') {
+          card.classList.add('node-running');
+          badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded-full bg-cyanaccent/20 text-cyan-300 border border-cyanaccent/50 animate-pulse';
+          badge.textContent = 'RUNNING';
+        } else if (state === 'COMPLETED') {
+          card.classList.add('node-completed');
+          badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded-full bg-emeraldaccent/20 text-emerald-300 border border-emeraldaccent/40';
+          badge.textContent = 'DONE ✓';
+        } else {
+          badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+          badge.textContent = 'IDLE';
+        }
+      },
+
+      activateWire(wireGlowId) {
+        const wire = document.getElementById(wireGlowId);
+        if (wire) {
+          wire.classList.remove('opacity-0');
+          wire.classList.add('wire-active');
+        }
+      },
+
+      setProgress(pct, label) {
+        document.getElementById('pipeline-progress-bar').style.width = `${pct}%`;
+        document.getElementById('pipeline-status-text').textContent = label;
+        const dot = document.getElementById('pipeline-status-indicator');
+        dot.className = pct === 100
+          ? 'w-2 h-2 rounded-full bg-emeraldaccent'
+          : pct > 0
+            ? 'w-2 h-2 rounded-full bg-cyanaccent animate-ping'
+            : 'w-2 h-2 rounded-full bg-zinc-600';
+      },
+
+      renderNode2Preview(llmOutput) {
+        document.getElementById('node2-beat-badge').textContent = `${llmOutput.beats.length} Beats`;
+        document.getElementById('node2-output-preview').innerHTML = llmOutput.beats.map(b => `
+          <div class="p-1.5 rounded bg-nodecard border border-wireborder/80">
+            <span class="text-violet-300 font-semibold">${b.beat_id}:</span> ${escapeHTML(b.camera_rig)}
+          </div>
+        `).join('');
+      },
+
+      renderNode3Keyframes(hfOutput) {
+        const grid = document.getElementById('node3-keyframes-grid');
+        grid.innerHTML = hfOutput.keyframes.map((kf, idx) => `
+          <div class="rounded-lg bg-gradient-to-br ${kf.gradient} border border-amberaccent/40 flex flex-col justify-between p-1.5 h-24">
+            <span class="font-mono text-[9px] text-white/90 bg-black/40 px-1 rounded self-start">KF_0${idx + 1}</span>
+            <span class="font-mono text-[8px] text-amber-200 truncate">${kf.lens.split('•')[0]}</span>
+          </div>
+        `).join('');
+      },
+
+      renderNode4Video(flowOutput) {
+        const first = flowOutput.video_clips[0];
+        document.getElementById('node4-clip-count').textContent = `${flowOutput.video_clips.length} Clips Rendered`;
+        if (first) {
+          document.getElementById('node4-clip-label').textContent = `${first.clip_id} • ${first.duration_sec}s Ready`;
+          document.getElementById('node4-motion-vector').textContent = first.motion_vector;
+        }
+      },
+
+      renderNode5Audio(elOutput) {
+        const track = elOutput.audio_tracks[0];
+        if (track) {
+          document.getElementById('node5-dialogue-text').textContent = `"${track.script}"`;
+        }
+      },
+
+      renderNode6Saved(savedBatch) {
+        const list = document.getElementById('node6-saved-list');
+        list.innerHTML = savedBatch.slice(0, 4).map(item => `
+          <div class="flex items-center justify-between gap-1 text-[10px]">
+            <span class="text-emerald-300 truncate">${escapeHTML(item.serverUrl.split('/').pop())}</span>
+            <span class="text-zinc-500 uppercase">${item.type}</span>
+          </div>
+        `).join('');
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. SERVER VAULT PERSISTENCE & AUTO-SAVE
+     * =========================================================================
+     */
+    const initialVaultSeed = [
+      {
+        id: 'v_seed_1',
+        type: 'prompt',
+        title: 'Neo-Shibuya Master Beat JSON',
+        engine: 'Claude 3.7 Sonnet',
+        serverUrl: 'https://cdn.mlaistudio.local/prompts/neo_shibuya_beats.json',
+        content: '{"beat_id":"BEAT_01","camera_rig":"35mm Anamorphic • Slow Dolly Push-In","dialogue":"They told me memories couldn\'t cross the firewall."}',
+        createdAt: '2026-12-04 16:00'
+      },
+      {
+        id: 'v_seed_2',
+        type: 'image',
+        title: 'Higgsfield Keyframe KF_01 (SoulID Locked)',
+        engine: 'Higgsfield AI',
+        serverUrl: 'https://cdn.mlaistudio.local/images/kf_01_seed884920.png',
+        content: '35mm Anamorphic, Kodak Vision3 500T, Kael standing on rain-soaked overpass with glowing memory core.',
+        createdAt: '2026-12-04 16:01'
+      },
+      {
+        id: 'v_seed_3',
+        type: 'video',
+        title: 'Flow Motion Shot 01 (24fps)',
+        engine: 'Google Flow / Veo-3',
+        serverUrl: 'https://cdn.mlaistudio.local/videos/flow_shot_01_8849.mp4',
+        content: 'Animated 5s clip from KF_01 with slow forward dolly push-in and volumetric fog particles.',
+        createdAt: '2026-12-04 16:02'
+      },
+      {
+        id: 'v_seed_4',
+        type: 'audio',
+        title: 'Kael Master Voiceover Track',
+        engine: 'ElevenLabs v2',
+        serverUrl: 'https://cdn.mlaistudio.local/audio/kael_master_vo_8849.mp3',
+        content: '"They told me memories couldn\'t be smuggled across the firewall. They forgot I built the gate."',
+        createdAt: '2026-12-04 16:03'
+      }
     ];
 
-    let currentMode = 'system';
-    const systemMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    // Build visual color swatch buttons dynamically
-    const swatchGrid = document.getElementById('swatchGrid');
-    customColors.forEach(name => {
-      const btn = document.createElement('button');
-      btn.className = 'swatch-btn';
-      btn.title = name.charAt(0).toUpperCase() + name.slice(1);
-      btn.dataset.mode = name;
-      // Show split preview of background + text accent
-      btn.style.background = `linear-gradient(135deg, ${palettes[name].bg} 65%, ${palettes[name].text} 65%)`;
-      btn.onclick = () => setTheme(name);
-      swatchGrid.appendChild(btn);
-    });
-
-    function toggleMenu() {
-      document.getElementById('themeMenu').classList.toggle('open');
-    }
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-      const widget = document.getElementById('themeWidget');
-      if (!widget.contains(e.target)) {
-        document.getElementById('themeMenu').classList.remove('open');
+    function loadVault() {
+      try {
+        const raw = localStorage.getItem(VAULT_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(initialVaultSeed));
+          return [...initialVaultSeed];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...initialVaultSeed];
       }
-    });
-
-    function setTheme(mode) {
-      currentMode = mode;
-      const activePalette = mode === 'system'
-        ? (systemMediaQuery.matches ? palettes.dark : palettes.light)
-        : palettes[mode];
-
-      document.documentElement.style.setProperty('--bg-color', activePalette.bg);
-      document.documentElement.style.setProperty('--text-color', activePalette.text);
-      document.documentElement.style.setProperty('--accent-dot', activePalette.text);
-      document.documentElement.style.setProperty(
-        '--surface-bg',
-        activePalette.isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)'
-      );
-      document.documentElement.style.setProperty(
-        '--border-color',
-        activePalette.isLight ? 'rgba(0, 0, 0, 0.16)' : 'rgba(255, 255, 255, 0.18)'
-      );
-
-      // Update button text & active rings
-      document.getElementById('themeLabel').textContent =
-        mode === 'system' ? 'System' : mode.charAt(0).toUpperCase() + mode.slice(1);
-
-      document.querySelectorAll('.mode-chip, .swatch-btn').forEach(el => {
-        el.classList.toggle('active', el.dataset.mode === mode);
-      });
     }
 
-    systemMediaQuery.addEventListener('change', () => {
-      if (currentMode === 'system') setTheme('system');
+    let vaultAssets = loadVault();
+
+    function saveVaultToStorage() {
+      try {
+        localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(vaultAssets));
+      } catch (e) {}
+      document.getElementById('vault-total-badge').textContent = vaultAssets.length;
+    }
+
+    function autoSavePipelineToVault(trigger, llm, hf, flow, el) {
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const newEntries = [
+        {
+          id: 'v_' + Date.now() + '_p',
+          type: 'prompt',
+          title: `Orchestrator Script (${llm.beats.length} Beats)`,
+          engine: llm.model_used,
+          serverUrl: `https://cdn.mlaistudio.local/prompts/pipeline_beats_${trigger.seed}.json`,
+          content: JSON.stringify(llm.beats, null, 2),
+          createdAt: stamp
+        },
+        ...hf.keyframes.map((kf, i) => ({
+          id: 'v_' + Date.now() + '_i' + i,
+          type: 'image',
+          title: `Higgsfield Keyframe ${kf.beat_id}`,
+          engine: 'Higgsfield AI',
+          serverUrl: kf.image_url,
+          content: kf.prompt_used,
+          createdAt: stamp
+        })),
+        ...flow.video_clips.map((vc, i) => ({
+          id: 'v_' + Date.now() + '_v' + i,
+          type: 'video',
+          title: `Google Flow ${vc.clip_id} (${vc.duration_sec}s)`,
+          engine: 'Google Flow',
+          serverUrl: vc.video_url,
+          content: `Motion: ${vc.motion_vector} | Source: ${vc.source_keyframe}`,
+          createdAt: stamp
+        })),
+        ...el.audio_tracks.map((at, i) => ({
+          id: 'v_' + Date.now() + '_a' + i,
+          type: 'audio',
+          title: `ElevenLabs Voiceover (${at.track_id})`,
+          engine: 'ElevenLabs v2',
+          serverUrl: at.audio_url,
+          content: at.script,
+          createdAt: stamp
+        }))
+      ];
+
+      vaultAssets = [...newEntries, ...vaultAssets];
+      saveVaultToStorage();
+      renderVaultCards();
+      return newEntries;
+    }
+
+    /**
+     * =========================================================================
+     * 5. NODE INSPECTOR, PRESETS & UI CONTROLS
+     * =========================================================================
+     */
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      const node = NodeRegistry[nodeId];
+      if (!node) return;
+
+      document.getElementById('inspector-node-badge').textContent = node.badge;
+      document.getElementById('inspector-node-title').textContent = node.title;
+      document.getElementById('inspector-node-provider').textContent = node.provider;
+      document.getElementById('inspector-system-prompt').value = node.systemPrompt;
+      document.getElementById('inspector-http-method').value = node.method;
+      document.getElementById('inspector-endpoint-url').value = node.endpoint;
+      document.getElementById('inspector-auth-env').value = node.authEnv;
+      document.getElementById('inspector-schema-preview').textContent = JSON.stringify(node.schema, null, 2);
+      document.getElementById('inspector-input-json').textContent = JSON.stringify(node.inputJSON, null, 2);
+      document.getElementById('inspector-output-json').textContent = JSON.stringify(node.outputJSON, null, 2);
+    }
+
+    function switchInspectorTab(tabKey, btn) {
+      document.querySelectorAll('.insp-tab-btn').forEach(b => {
+        b.className = 'insp-tab-btn py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200';
+      });
+      btn.className = 'insp-tab-btn py-1.5 rounded-lg text-xs font-medium bg-nodeelevated text-white';
+
+      document.querySelectorAll('.insp-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`insp-panel-${tabKey}`).classList.remove('hidden');
+    }
+
+    function saveNodeConfig() {
+      const node = NodeRegistry[selectedNodeId];
+      if (!node) return;
+      node.systemPrompt = document.getElementById('inspector-system-prompt').value;
+      node.method = document.getElementById('inspector-http-method').value;
+      node.endpoint = document.getElementById('inspector-endpoint-url').value;
+      node.authEnv = document.getElementById('inspector-auth-env').value;
+      showToast(`Updated ${node.title} adapter config`);
+    }
+
+    function setOrchestratorModel(modelName, btn) {
+      selectedOrchestratorModel = modelName;
+      NodeRegistry.node2.provider = modelName;
+      document.querySelectorAll('.orch-model-btn').forEach(b => {
+        b.className = 'orch-model-btn flex-1 py-1 rounded-lg text-[10px] font-mono text-zinc-400 hover:text-zinc-200';
+      });
+      btn.className = 'orch-model-btn flex-1 py-1 rounded-lg text-[10px] font-mono font-semibold bg-violetaccent/20 text-violet-200 border border-violetaccent/40';
+      if (selectedNodeId === 'node2') selectNode('node2');
+      showToast(`LLM Orchestrator switched to ${modelName}`);
+    }
+
+    function loadPipelinePreset(key) {
+      const preset = PIPELINE_PRESETS[key];
+      if (!preset) return;
+      document.getElementById('input-master-brief').value = preset.brief;
+      document.getElementById('input-aspect-ratio').value = preset.aspect;
+      document.getElementById('input-shot-count').value = preset.shots;
+      showToast('Loaded preset into Trigger Node');
+    }
+
+    function toggleAdapterMode() {
+      isLiveBackendMode = !isLiveBackendMode;
+      const btn = document.getElementById('adapter-mode-btn');
+      const dot = document.getElementById('adapter-mode-dot');
+      const label = document.getElementById('adapter-mode-label');
+
+      if (isLiveBackendMode) {
+        btn.className = 'px-2.5 py-1 rounded-full bg-emeraldaccent/15 border border-emeraldaccent/40 text-emerald-300 font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-emeraldaccent animate-pulse';
+        label.textContent = 'LIVE API READY (WEBHOOK ADAPTERS)';
+        showToast('Switched to Live Backend API Adapter Mode');
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-full bg-amberaccent/15 border border-amberaccent/40 text-amber-300 font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-amberaccent animate-pulse';
+        label.textContent = 'GITHUB REPO MODE (MOCK ADAPTERS)';
+        showToast('Switched to GitHub Repo Mock Adapter Mode');
+      }
+    }
+
+    // Node 5 Mini Waveform Setup
+    function initNodeAudioBars() {
+      const container = document.getElementById('node5-eq-bars');
+      const heights = [30, 65, 90, 45, 80, 100, 55, 35, 75, 95, 60, 40, 85, 70, 45, 90, 50, 35];
+      container.innerHTML = heights.map((h, i) => `
+        <div class="node5-bar flex-1 rounded-full bg-roseaccent/80" style="height:${h}%; animation-delay:${(i * 0.06).toFixed(2)}s"></div>
+      `).join('');
+    }
+
+    function toggleNodeAudioPlay() {
+      isAudioPlaying = !isAudioPlaying;
+      const btn = document.getElementById('node5-play-btn');
+      const bars = document.querySelectorAll('.node5-bar');
+      if (isAudioPlaying) {
+        btn.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i>';
+        bars.forEach(b => b.classList.add('eq-playing'));
+      } else {
+        btn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>';
+        bars.forEach(b => b.classList.remove('eq-playing'));
+      }
+      lucide.createIcons();
+    }
+
+    // Server Vault Drawer Controls
+    function openVaultDrawer() {
+      renderVaultCards();
+      document.getElementById('server-vault-drawer').classList.remove('hidden');
+    }
+
+    function closeVaultDrawer() {
+      document.getElementById('server-vault-drawer').classList.add('hidden');
+    }
+
+    function setVaultFilter(type, btn) {
+      currentVaultFilter = type;
+      document.querySelectorAll('.vault-tab').forEach(t => {
+        t.className = 'vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-nodecard border border-wireborder text-zinc-300 hover:text-white';
+      });
+      btn.className = 'vault-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-cyanaccent text-voidbg font-semibold';
+      renderVaultCards();
+    }
+
+    function renderVaultCards() {
+      const container = document.getElementById('vault-cards-container');
+      const q = (document.getElementById('vault-search').value || '').toLowerCase();
+
+      const items = vaultAssets.filter(a => {
+        const matchType = currentVaultFilter === 'all' || a.type === currentVaultFilter;
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.serverUrl.toLowerCase().includes(q) || a.content.toLowerCase().includes(q);
+        return matchType && matchQ;
+      });
+
+      const styles = {
+        prompt: { label: 'PROMPT / JSON', cls: 'text-violet-300 bg-violetaccent/15 border-violetaccent/30' },
+        image: { label: 'IMAGE (.PNG)', cls: 'text-amber-300 bg-amberaccent/15 border-amberaccent/30' },
+        video: { label: 'VIDEO (.MP4)', cls: 'text-sky-300 bg-sky-500/15 border-sky-500/30' },
+        audio: { label: 'AUDIO (.MP3)', cls: 'text-rose-300 bg-roseaccent/15 border-roseaccent/30' }
+      };
+
+      container.innerHTML = items.map(item => {
+        const st = styles[item.type] || styles.prompt;
+        return `
+          <div class="bg-voidbg border border-wireborder rounded-xl p-3.5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded border font-mono text-[10px] ${st.cls}">${st.label}</span>
+                <span class="font-mono text-[10px] text-zinc-500">${escapeHTML(item.engine)}</span>
+              </div>
+              <h4 class="font-display font-bold text-xs text-white">${escapeHTML(item.title)}</h4>
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-nodecard border border-wireborder">
+                <span class="font-mono text-[10px] text-emerald-300 truncate">${escapeHTML(item.serverUrl)}</span>
+                <button onclick="copyString('${escapeAttr(item.serverUrl)}', 'Server URL copied!')" class="text-zinc-400 hover:text-white shrink-0" title="Copy Server URL">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <pre class="p-2.5 rounded-lg bg-nodecard/70 border border-wireborder/70 font-mono text-[10px] text-zinc-300 whitespace-pre-wrap line-clamp-3">${escapeHTML(item.content)}</pre>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-wireborder text-[10px] font-mono text-zinc-500">
+              <span>${item.createdAt}</span>
+              <button onclick="copyString(\`${escapeAttr(item.content)}\`, 'Raw content copied!')" class="text-cyan-300 hover:underline">Copy Raw</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Export / Import GitHub Repo JSON
+    function exportRepoJSON() {
+      const bundle = {
+        schema: 'mlaistudio-genai-dag-v1',
+        studio: 'MLAISTUDIO — GEN AI STUDIO',
+        exportedAt: new Date().toISOString(),
+        nodes: NodeRegistry,
+        vaultAssets
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mlaistudio-pipeline.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported mlaistudio-pipeline.json for GitHub');
+    }
+
+    function importRepoJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.vaultAssets)) {
+            vaultAssets = parsed.vaultAssets;
+            saveVaultToStorage();
+            renderVaultCards();
+          }
+          if (parsed.nodes) {
+            Object.assign(NodeRegistry, parsed.nodes);
+            selectNode(selectedNodeId);
+          }
+          showToast('Imported pipeline & vault JSON');
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Helpers
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    function copyString(str, msg = 'Copied!') {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function copyJSONBox(elId) {
+      copyString(document.getElementById(elId).textContent, 'JSON copied to clipboard!');
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initNodeAudioBars();
+      selectNode('node2');
+      saveVaultToStorage();
     });
-
-    setTheme('system');
   </script>
-
 </body>
 </html>
