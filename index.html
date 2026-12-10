@@ -494,7 +494,25 @@
                     <!-- Right Hero Media (Showreel Card) -->
                     <div class="lg:col-span-5">
                         <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-brand-card group shadow-2xl">
-                            <div id="showreelPreviewFrame" class="relative bg-slate-900 flex items-center justify-center mx-auto w-full overflow-hidden" style="aspect-ratio: 9 / 16; max-height: 520px;">
+
+
+<div id="showreelPreviewFrame" class="relative bg-slate-900 mx-auto w-full overflow-hidden select-none" style="aspect-ratio: 9 / 16; max-height: 520px;">
+    <!-- Horizontal Scrollable Shots Track -->
+    <div id="showreelShotsTrack" onscroll="handleShowreelScroll()" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar">
+        <!-- Populated dynamically by renderShowreelScrollShots() -->
+    </div>
+
+    <!-- Centered Play Trigger (Opens Full 60s Showreel Modal) -->
+    <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" aria-label="Play Showreel 2026" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
+        <i class="fa-solid fa-play ml-1"></i>
+    </button>
+
+    <!-- Scroll Shot Indicator Pills -->
+    <div id="showreelShotDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15"></div>
+</div>
+
+                            
+                            
                                 <img src="https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw" alt="Cinematic Preview" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity">
                                 <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
                                     <i class="fa-solid fa-play ml-1"></i>
@@ -2482,7 +2500,7 @@
 
         
 
-        // --- 11. INITIALIZATION ON LOAD ---
+               // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
             initThemeSwatches();
             setTheme('system');
@@ -2493,8 +2511,79 @@
             initSlider();
             renderModels2026();
             renderAssets();
+            renderShowreelScrollShots();
         };
 
+
+        // --- SHOWREEL SCROLL SHOTS ---
+        const SHOWREEL_SCROLL_SHOTS = [
+            {
+                src: "https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw",
+                tag: "SHOT 01 • CHALK LINES",
+                caption: "Cobblestone alley walk & continuity framing"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+                tag: "SHOT 02 • ATMOSPHERE",
+                caption: "Moody lighting & environmental depth"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80",
+                tag: "SHOT 03 • MICRODRAMA",
+                caption: "35mm texture & narrative tension"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80",
+                tag: "SHOT 04 • MOTION CUT",
+                caption: "Vertical pacing & camera framing"
+            }
+        ];
+
+        function renderShowreelScrollShots() {
+            const track = document.getElementById('showreelShotsTrack');
+            const dots = document.getElementById('showreelShotDots');
+            if (!track || !dots) return;
+
+            track.innerHTML = SHOWREEL_SCROLL_SHOTS.map((shot, i) => `
+                <div class="relative w-full h-full shrink-0 snap-center">
+                    <img src="${shot.src}" alt="${shot.tag}" class="w-full h-full object-cover opacity-75">
+                    <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">
+                        ${shot.tag}
+                    </div>
+                    <div class="absolute bottom-11 left-3 right-3 text-center pointer-events-none">
+                        <span class="inline-block bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-mono text-gray-200 border border-white/10">
+                            ${shot.caption} • Swipe / Scroll →
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            dots.innerHTML = SHOWREEL_SCROLL_SHOTS.map((_, i) => `
+                <button type="button" onclick="scrollToShowreelShot(${i})" aria-label="Shot ${i + 1}" class="showreel-dot h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-brand-accent' : 'w-1.5 bg-white/40'}"></button>
+            `).join('');
+        }
+
+        function scrollToShowreelShot(index) {
+            const track = document.getElementById('showreelShotsTrack');
+            if (!track) return;
+            track.scrollTo({
+                left: index * track.clientWidth,
+                behavior: 'smooth'
+            });
+        }
+
+        function handleShowreelScroll() {
+            const track = document.getElementById('showreelShotsTrack');
+            const dotEls = document.querySelectorAll('.showreel-dot');
+            if (!track || !dotEls.length || !track.clientWidth) return;
+            const activeIndex = Math.round(track.scrollLeft / track.clientWidth);
+            dotEls.forEach((dot, idx) => {
+                dot.className = `showreel-dot h-1.5 rounded-full transition-all ${idx === activeIndex ? 'w-5 bg-brand-accent' : 'w-1.5 bg-white/40'}`;
+            });
+        }
+
+        
+        
         // Close modals when clicking outside or pressing Escape
         document.addEventListener('click', (e) => {
             const showreelModal = document.getElementById('showreelModal');
