@@ -2769,12 +2769,30 @@ const INTERVIEW_AVAILABILITY = {
     filter: brightness(0.75) contrast(1.05);
 }
 
-/* Dark overlay taaki aapka text aur cards clearly dikhein */
+/* Theme-aware tint overlay video ke upar */
 .site-video-scrim {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 30%, rgba(11, 13, 18, 0.25), rgba(11, 13, 18, 0.72) 85%);
+    background: radial-gradient(
+        circle at 50% 30%,
+        color-mix(in srgb, var(--bg-color, #0b0d12) 35%, transparent),
+        color-mix(in srgb, var(--bg-color, #0b0d12) 82%, transparent) 85%
+    );
+    transition: background 0.4s ease;
 }
+
+/* Optional: Video par bhi active theme ka halka color wash dene ke liye */
+.site-video-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--text-color, #00f2fe);
+    opacity: 0.08;
+    mix-blend-mode: color;
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
 
 /* Website ka saara content video ke upar rahega */
 header, main, footer {
