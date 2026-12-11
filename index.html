@@ -2697,16 +2697,17 @@ const INTERVIEW_AVAILABILITY = {
 
 
 
-    <canvas id="cinemaBokehCanvas" aria-hidden="true"></canvas>
+<canvas id="cyberTerrainCanvas" aria-hidden="true"></canvas>
 
 <style>
-#cinemaBokehCanvas {
+#cyberTerrainCanvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
     z-index: 0;
+    opacity: 0.55;
 }
 header, main, footer {
     position: relative;
@@ -2715,81 +2716,109 @@ header, main, footer {
 </style>
 
 <script>
-(function initCinemaBokeh() {
-    const canvas = document.getElementById('cinemaBokehCanvas');
+(function initCyberTerrain() {
+    const canvas = document.getElementById('cyberTerrainCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    let mouseX = width / 2;
-    let mouseY = height / 2;
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    let mouseX = 0;
+    let mouseY = 0;
+    let flyOffset = 0;
 
     window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
     });
 
     window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+        mouseX = (e.clientX / w - 0.5) * 2;
+        mouseY = (e.clientY / h - 0.5) * 2;
     });
 
-    // Soft anamorphic bokeh orbs
-    const orbs = Array.from({ length: 18 }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 40 + Math.random() * 110,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -0.15 - Math.random() * 0.3,
-        depth: 0.015 + (i % 4) * 0.012,
-        hue: i % 3 === 0 ? '0, 242, 254' : (i % 3 === 1 ? '79, 172, 254' : '255, 183, 3'),
-        alpha: 0.04 + Math.random() * 0.05
-    }));
+    const cols = 38;
+    const rows = 28;
+    const spacing = 55;
 
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        // Subtle horizontal anamorphic lens flare streak
-        const streakGrad = ctx.createLinearGradient(0, height * 0.28, width, height * 0.28);
-        streakGrad.addColorStop(0, 'rgba(0, 242, 254, 0)');
-        streakGrad.addColorStop(0.5, 'rgba(0, 242, 254, 0.045)');
-        streakGrad.addColorStop(1, 'rgba(0, 242, 254, 0)');
-        ctx.fillStyle = streakGrad;
-        ctx.fillRect(0, height * 0.28 - 2, width, 4);
-
-        const offsetX = (mouseX - width / 2);
-        const offsetY = (mouseY - height / 2);
-
-        for (const orb of orbs) {
-            orb.x += orb.vx;
-            orb.y += orb.vy;
-
-            if (orb.y + orb.r < 0) orb.y = height + orb.r;
-            if (orb.x - orb.r > width) orb.x = -orb.r;
-            if (orb.x + orb.r < 0) orb.x = width + orb.r;
-
-            const drawX = orb.x + offsetX * orb.depth;
-            const drawY = orb.y + offsetY * orb.depth;
-
-            const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, orb.r);
-            grad.addColorStop(0, `rgba(${orb.hue}, ${orb.alpha})`);
-            grad.addColorStop(0.6, `rgba(${orb.hue}, ${orb.alpha * 0.35})`);
-            grad.addColorStop(1, `rgba(${orb.hue}, 0)`);
-
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(drawX, drawY, orb.r, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        requestAnimationFrame(animate);
+    function getElevation(x, z) {
+        // Valley in the center, taller ridges on left and right sides
+        const distFromCenter = Math.abs(x);
+        const ridge = Math.pow(distFromCenter * 0.14, 1.8) * 18;
+        const wave = Math.sin(x * 0.35 + z * 0.25) * 14 + Math.cos(z * 0.4 - x * 0.2) * 10;
+        return ridge + wave;
     }
 
-    animate();
+    function render() {
+        ctx.clearRect(0, 0, w, h);
+
+        flyOffset += 0.08;
+        const horizonY = h * 0.42 + mouseY * 35;
+        const camShiftX = mouseX * 90;
+        const fov = 340;
+
+        // Horizon glow
+        const glow = ctx.createRadialGradient(w / 2 + camShiftX * 0.5, horizonY, 10, w / 2, horizonY, w * 0.55);
+        glow.addColorStop(0, 'rgba(0, 242, 254, 0.18)');
+        glow.addColorStop(0.5, 'rgba(79, 172, 254, 0.05)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        const points = [];
+        const zShift = flyOffset % 1;
+
+        for (let r = 0; r < rows; r++) {
+            const rowPoints = [];
+            const z = (r + 1 - zShift) * spacing;
+            for (let c = -cols / 2; c <= cols / 2; c++) {
+                const worldZIndex = r + Math.floor(flyOffset);
+                const x = c * spacing - camShiftX * (z / 900);
+                const y = 130 - getElevation(c, worldZIndex);
+
+                const scale = fov / (fov + z);
+                const screenX = w / 2 + x * scale;
+                const screenY = horizonY + y * scale;
+                rowPoints.push({ x: screenX, y: screenY, z });
+            }
+            points.push(rowPoints);
+        }
+
+        // Draw 3D grid lines
+        for (let r = 0; r < points.length - 1; r++) {
+            const alpha = Math.max(0, (1 - r / rows) * 0.45);
+            ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+            ctx.lineWidth = 1;
+
+            ctx.beginPath();
+            for (let c = 0; c < points[r].length; c++) {
+                const p1 = points[r][c];
+                const p2 = points[r + 1][c];
+                if (c === 0) ctx.moveTo(p1.x, p1.y);
+                else ctx.lineTo(p1.x, p1.y);
+            }
+            ctx.stroke();
+
+            // Longitudinal lines
+            ctx.beginPath();
+            for (let c = 0; c < points[r].length; c++) {
+                const p1 = points[r][c];
+                const p2 = points[r + 1][c];
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+            }
+            ctx.stroke();
+        }
+
+        requestAnimationFrame(render);
+    }
+
+    render();
 })();
 </script>
 
+
     
+
     
 </html>
