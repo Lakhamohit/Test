@@ -277,10 +277,6 @@
             font-family: 'Courier New', Courier, monospace;
         }
 
-
-
-
-        
         body {
             background-color: #08090c;
             color: #f3f4f6;
@@ -498,25 +494,7 @@
                     <!-- Right Hero Media (Showreel Card) -->
                     <div class="lg:col-span-5">
                         <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-brand-card group shadow-2xl">
-
-
-<div id="showreelPreviewFrame" class="relative bg-slate-900 mx-auto w-full overflow-hidden select-none" style="aspect-ratio: 9 / 16; max-height: 520px;">
-    <!-- Horizontal Scrollable Shots Track -->
-    <div id="showreelShotsTrack" onscroll="handleShowreelScroll()" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar">
-        <!-- Populated dynamically by renderShowreelScrollShots() -->
-    </div>
-
-    <!-- Centered Play Trigger (Opens Full 60s Showreel Modal) -->
-    <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" aria-label="Play Showreel 2026" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
-        <i class="fa-solid fa-play ml-1"></i>
-    </button>
-
-    <!-- Scroll Shot Indicator Pills -->
-    <div id="showreelShotDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15"></div>
-</div>
-
-                            
-                            
+                            <div id="showreelPreviewFrame" class="relative bg-slate-900 flex items-center justify-center mx-auto w-full overflow-hidden" style="aspect-ratio: 9 / 16; max-height: 520px;">
                                 <img src="https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw" alt="Cinematic Preview" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity">
                                 <button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
                                     <i class="fa-solid fa-play ml-1"></i>
@@ -681,6 +659,41 @@
   </div>
 </div>
 
+
+
+                <!-- Video Card 6: COMMERCIAL MOHIT FRAGRANCE PRODUCT AD (9:16 Vertical) -->
+<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+  <div class="h-[min(600px,75vh)] w-full flex items-center justify-center">
+    <div class="h-full max-w-full aspect-[9/16] mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
+      <video
+        class="w-full h-full object-cover"
+        controls
+        controlsList="nodownload"
+        oncontextmenu="return false;"
+        playsinline
+        preload="metadata">
+        <source src="https://www.dropbox.com/scl/fi/c7se5j0l2tey3oslmp5n5/MOHIT-FRAGRANCE.mp4?rlkey=p1z32knm7z39afirtawtcvm2j&st=hm71nqs5&raw=1" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-cyan-500/20 text-brand-accent border border-cyan-500/30">
+        9:16 • MOHIT FRAGRANCE Ad VIDEO
+      </span>
+      <span class="text-xs font-mono text-gray-400">
+        MOHIT FRAGRANCE: A PERFUME PRODUCT AD
+      </span>
+    </div>
+    <h3 class="text-lg font-bold text-white"> AuraBrew (Hero Product) : cold-brew coffee maker AD </h3>
+    <p class="text-xs text-gray-400">
+      NOT FROM THIS WORLD, WEAR MOHIT FRAGRANCE.
+    </p>
+  </div>
+</div>
+
                 
                 
                 
@@ -696,8 +709,8 @@
 
     <div class="space-y-2">
         <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • Lantern Row </span>
-            <span class="text-xs font-mono text-gray-400"> KLING AI</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • THE HIGHWAY DON'T LIE </span>
+            <span class="text-xs font-mono text-gray-400"> AI GEN </span>
         </div>
         <h3 class="text-lg font-bold text-white">AI GENERATED MUSIC VIDEO</h3>
         <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, character performance and camera movement.</p>
@@ -772,6 +785,26 @@
                     </div>
                 </div>
 
+                
+                <!-- Video Card 6 — 9:16 Vertical -->
+<div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4">
+    <div class="w-full max-w-[260px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
+        <iframe
+            src="https://www.youtube.com/embed/dNolP9ncN_M"
+            class="w-full h-full"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="space-y-2">
+        <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">9:16 • REELS/SHOTS? </span>
+            <span class="text-xs font-mono text-gray-400">GEN AI</span>
+        </div>
+        <h3 class="text-lg font-bold text-white">Bharjai Warning : No Cool Head, No Bhaji  Engaging English-Punjabi hook</h3>
+        <p class="text-xs text-gray-400">Vertical cinematic video showcasing AI-generated storytelling, LIP SYNC, character performance and camera movement.</p>
+    </div>
+</div>
 
                 
             </div>
@@ -2504,7 +2537,7 @@
 
         
 
-               // --- 11. INITIALIZATION ON LOAD ---
+        // --- 11. INITIALIZATION ON LOAD ---
         window.onload = function() {
             initThemeSwatches();
             setTheme('system');
@@ -2515,80 +2548,8 @@
             initSlider();
             renderModels2026();
             renderAssets();
-            renderShowreelScrollShots();
-        
         };
 
-
-        // --- SHOWREEL SCROLL SHOTS ---
-        const SHOWREEL_SCROLL_SHOTS = [
-            {
-                src: "https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw",
-                tag: "SHOT 01 • CHALK LINES",
-                caption: "Cobblestone alley walk & continuity framing"
-            },
-            {
-                src: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
-                tag: "SHOT 02 • ATMOSPHERE",
-                caption: "Moody lighting & environmental depth"
-            },
-            {
-                src: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80",
-                tag: "SHOT 03 • MICRODRAMA",
-                caption: "35mm texture & narrative tension"
-            },
-            {
-                src: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80",
-                tag: "SHOT 04 • MOTION CUT",
-                caption: "Vertical pacing & camera framing"
-            }
-        ];
-
-        function renderShowreelScrollShots() {
-            const track = document.getElementById('showreelShotsTrack');
-            const dots = document.getElementById('showreelShotDots');
-            if (!track || !dots) return;
-
-            track.innerHTML = SHOWREEL_SCROLL_SHOTS.map((shot, i) => `
-                <div class="relative w-full h-full shrink-0 snap-center">
-                    <img src="${shot.src}" alt="${shot.tag}" class="w-full h-full object-cover opacity-75">
-                    <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">
-                        ${shot.tag}
-                    </div>
-                    <div class="absolute bottom-11 left-3 right-3 text-center pointer-events-none">
-                        <span class="inline-block bg-black/70 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-mono text-gray-200 border border-white/10">
-                            ${shot.caption} • Swipe / Scroll →
-                        </span>
-                    </div>
-                </div>
-            `).join('');
-
-            dots.innerHTML = SHOWREEL_SCROLL_SHOTS.map((_, i) => `
-                <button type="button" onclick="scrollToShowreelShot(${i})" aria-label="Shot ${i + 1}" class="showreel-dot h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-brand-accent' : 'w-1.5 bg-white/40'}"></button>
-            `).join('');
-        }
-
-        function scrollToShowreelShot(index) {
-            const track = document.getElementById('showreelShotsTrack');
-            if (!track) return;
-            track.scrollTo({
-                left: index * track.clientWidth,
-                behavior: 'smooth'
-            });
-        }
-
-        function handleShowreelScroll() {
-            const track = document.getElementById('showreelShotsTrack');
-            const dotEls = document.querySelectorAll('.showreel-dot');
-            if (!track || !dotEls.length || !track.clientWidth) return;
-            const activeIndex = Math.round(track.scrollLeft / track.clientWidth);
-            dotEls.forEach((dot, idx) => {
-                dot.className = `showreel-dot h-1.5 rounded-full transition-all ${idx === activeIndex ? 'w-5 bg-brand-accent' : 'w-1.5 bg-white/40'}`;
-            });
-        }
-
-        
-        
         // Close modals when clicking outside or pressing Escape
         document.addEventListener('click', (e) => {
             const showreelModal = document.getElementById('showreelModal');
@@ -2697,8 +2658,6 @@ const INTERVIEW_AVAILABILITY = {
     }
 })();
 </script>
-
-    
     
 </body>
 
@@ -2709,11 +2668,71 @@ const INTERVIEW_AVAILABILITY = {
 
 
 
+    <!-- Full-Screen Background Video -->
+<div class="site-video-bg" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="auto">
+        <source src="785848731594901752352.mp4" type="video/mp4">
+    </video>
+    <div class="site-video-scrim"></div>
+</div>
+
+<style>
+.site-video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.site-video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) contrast(1.05);
+}
+
+/* Theme-aware tint overlay video ke upar */
+.site-video-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 30%,
+        color-mix(in srgb, var(--bg-color, #0b0d12) 35%, transparent),
+        color-mix(in srgb, var(--bg-color, #0b0d12) 82%, transparent) 85%
+    );
+    transition: background 0.4s ease;
+}
+
+/* Optional: Video par bhi active theme ka halka color wash dene ke liye */
+.site-video-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--text-color, #00f2fe);
+    opacity: 0.08;
+    mix-blend-mode: color;
+    pointer-events: none;
+    transition: background 0.4s ease;
+}
+
+
+/* Website ka saara content video ke upar rahega */
+header, main, footer {
+    position: relative;
+    z-index: 2;
+}
+</style>
 
 
 
 
-    
+
+
+
+
 
     
 </html>
