@@ -84,6 +84,106 @@
 
           --accent-dot: #f3f4f6;
 
+          --mouse-x: 50vw;
+
+          --mouse-y: 35vh;
+
+        }
+
+
+
+        /* Pointer Spotlight & Custom Cursor Ring */
+
+        .mouse-spotlight {
+
+          position: fixed;
+
+          inset: 0;
+
+          z-index: 1;
+
+          pointer-events: none;
+
+          background: radial-gradient(
+
+            420px circle at var(--mouse-x) var(--mouse-y),
+
+            color-mix(in srgb, var(--text-color, #00f2fe) 11%, transparent),
+
+            transparent 75%
+
+          );
+
+          transition: opacity 0.25s ease;
+
+        }
+
+
+
+        .cursor-ring {
+
+          position: fixed;
+
+          top: 0;
+
+          left: 0;
+
+          width: 28px;
+
+          height: 28px;
+
+          border-radius: 999px;
+
+          border: 1.5px solid color-mix(in srgb, var(--text-color, #00f2fe) 65%, transparent);
+
+          background: color-mix(in srgb, var(--text-color, #00f2fe) 6%, transparent);
+
+          pointer-events: none;
+
+          z-index: 90;
+
+          transform: translate3d(-100px, -100px, 0);
+
+          transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.2s ease;
+
+          opacity: 0;
+
+          mix-blend-mode: screen;
+
+        }
+
+
+
+        .cursor-ring.active {
+
+          width: 46px;
+
+          height: 46px;
+
+          border-color: #00f2fe;
+
+          background: rgba(0, 242, 254, 0.12);
+
+        }
+
+
+
+        .cursor-ring.clicking {
+
+          transform: translate3d(var(--ring-x, -100px), var(--ring-y, -100px), 0) scale(0.82);
+
+        }
+
+
+
+        @media (hover: none), (pointer: coarse) {
+
+          .cursor-ring, .mouse-spotlight {
+
+            display: none;
+
+          }
+
         }
 
 
@@ -772,6 +872,8 @@
 
             user-select: none;
 
+            touch-action: none;
+
         }
 
         .comparison-before {
@@ -842,13 +944,15 @@
 
         .card-hover-effect {
 
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+
+            will-change: transform;
+
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 
         }
 
         .card-hover-effect:hover {
-
-            transform: translateY(-4px);
 
             box-shadow: 0 12px 30px -10px rgba(0, 242, 254, 0.15);
 
@@ -969,6 +1073,14 @@
 </head>
 
 <body class="antialiased min-h-screen flex flex-col justify-between">
+
+
+
+    <!-- Pointer Spotlight & Custom Cursor Ring -->
+
+    <div class="mouse-spotlight" aria-hidden="true"></div>
+
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 
 
@@ -2860,6 +2972,168 @@
 
     <script>
 
+        // --- MOUSE / POINTER LOGIC ---
+
+        function initMouseLogic() {
+
+            const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+            const ring = document.getElementById('cursorRing');
+
+            if (isTouch || !ring) return;
+
+
+
+            let targetX = window.innerWidth * 0.5;
+
+            let targetY = window.innerHeight * 0.35;
+
+            let ringX = targetX;
+
+            let ringY = targetY;
+
+            let isClicking = false;
+
+            let rafId = null;
+
+
+
+            const interactiveSelector = 'a, button, [role="button"], .project-card, .card-hover-effect, input, iframe, video';
+
+
+
+            const updateRingStyle = () => {
+
+                ring.style.setProperty('--ring-x', `${ringX}px`);
+
+                ring.style.setProperty('--ring-y', `${ringY}px`);
+
+                const scale = isClicking ? ' scale(0.82)' : '';
+
+                ring.style.transform = `translate3d(${ringX - ring.offsetWidth / 2}px, ${ringY - ring.offsetHeight / 2}px, 0)${scale}`;
+
+            };
+
+
+
+            const tick = () => {
+
+                ringX += (targetX - ringX) * 0.18;
+
+                ringY += (targetY - ringY) * 0.18;
+
+                updateRingStyle();
+
+                rafId = requestAnimationFrame(tick);
+
+            };
+
+
+
+            window.addEventListener('pointermove', (e) => {
+
+                if (e.pointerType !== 'mouse') return;
+
+                targetX = e.clientX;
+
+                targetY = e.clientY;
+
+                document.documentElement.style.setProperty('--mouse-x', `${targetX}px`);
+
+                document.documentElement.style.setProperty('--mouse-y', `${targetY}px`);
+
+                ring.style.opacity = '1';
+
+
+
+                const overInteractive = e.target && e.target.closest ? e.target.closest(interactiveSelector) : null;
+
+                ring.classList.toggle('active', Boolean(overInteractive));
+
+
+
+                if (!rafId) rafId = requestAnimationFrame(tick);
+
+            }, { passive: true });
+
+
+
+            window.addEventListener('pointerdown', (e) => {
+
+                if (e.pointerType !== 'mouse') return;
+
+                isClicking = true;
+
+                ring.classList.add('clicking');
+
+                updateRingStyle();
+
+            }, { passive: true });
+
+
+
+            window.addEventListener('pointerup', () => {
+
+                isClicking = false;
+
+                ring.classList.remove('clicking');
+
+                updateRingStyle();
+
+            }, { passive: true });
+
+
+
+            document.addEventListener('mouseleave', () => {
+
+                ring.style.opacity = '0';
+
+            });
+
+
+
+            // Subtle 3D tilt on cards driven by pointer position
+
+            document.addEventListener('mousemove', (e) => {
+
+                const card = e.target && e.target.closest ? e.target.closest('.card-hover-effect') : null;
+
+                if (!card) return;
+
+                const rect = card.getBoundingClientRect();
+
+                const px = (e.clientX - rect.left) / rect.width - 0.5;
+
+                const py = (e.clientY - rect.top) / rect.height - 0.5;
+
+                const tiltX = (-py * 6).toFixed(2);
+
+                const tiltY = (px * 6).toFixed(2);
+
+                card.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+
+            }, { passive: true });
+
+
+
+            document.addEventListener('mouseout', (e) => {
+
+                const card = e.target && e.target.closest ? e.target.closest('.card-hover-effect') : null;
+
+                if (!card) return;
+
+                if (!e.relatedTarget || !card.contains(e.relatedTarget)) {
+
+                    card.style.transform = '';
+
+                }
+
+            });
+
+        }
+
+
+
         // --- DEV NOTICE DISMISS ---
 
         function dismissDevNotice() {
@@ -4268,17 +4542,23 @@
 
 
 
-            box.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+            box.addEventListener('pointerdown', (e) => {
 
-            window.addEventListener('mouseup', () => isDragging = false);
+                isDragging = true;
 
-            window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+                box.setPointerCapture?.(e.pointerId);
 
-            box.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); });
+                updateSlider(e.clientX);
 
-            window.addEventListener('touchend', () => isDragging = false);
+            });
 
-            window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+            window.addEventListener('pointerup', () => { isDragging = false; });
+
+            window.addEventListener('pointermove', (e) => {
+
+                if (isDragging) updateSlider(e.clientX);
+
+            });
 
         }
 
@@ -5079,6 +5359,8 @@
         // --- INITIALIZATION ON LOAD ---
 
         window.addEventListener('DOMContentLoaded', async () => {
+
+            initMouseLogic();
 
             initThemeSwatches();
 
