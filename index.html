@@ -92,27 +92,21 @@
 
 
 
-        /* Pointer Spotlight & Custom Cursor Ring */
+        /* Snake / Serpent Character Custom Cursor */
 
-        .mouse-spotlight {
+        .snake-cursor-layer {
 
           position: fixed;
 
           inset: 0;
 
-          z-index: 1;
-
           pointer-events: none;
 
-          background: radial-gradient(
+          z-index: 99999;
 
-            420px circle at var(--mouse-x) var(--mouse-y),
+          overflow: hidden;
 
-            color-mix(in srgb, var(--text-color, #00f2fe) 11%, transparent),
-
-            transparent 75%
-
-          );
+          opacity: 0;
 
           transition: opacity 0.25s ease;
 
@@ -120,67 +114,207 @@
 
 
 
-        .cursor-ring {
+        .snake-cursor-layer.visible {
 
-          position: fixed;
+          opacity: 1;
 
-          top: 0;
+        }
 
-          left: 0;
 
-          width: 28px;
 
-          height: 28px;
+        .snake-svg {
 
-          border-radius: 999px;
+          width: 100%;
 
-          border: 1.5px solid color-mix(in srgb, var(--text-color, #00f2fe) 65%, transparent);
+          height: 100%;
 
-          background: color-mix(in srgb, var(--text-color, #00f2fe) 6%, transparent);
+          display: block;
 
-          pointer-events: none;
+          overflow: visible;
 
-          z-index: 90;
+          filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 
-          transform: translate3d(-100px, -100px, 0);
+        }
 
-          transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, opacity 0.2s ease;
+
+
+        .snake-body-path {
+
+          fill: none;
+
+          stroke: var(--text-color, #00f2fe);
+
+          stroke-linecap: round;
+
+          stroke-linejoin: round;
+
+          opacity: 0.28;
+
+        }
+
+
+
+        .snake-segment {
+
+          transform-box: fill-box;
+
+          transform-origin: center;
+
+        }
+
+
+
+        .snake-segment-fill {
+
+          fill: #122620;
+
+          stroke: #00f2fe;
+
+          stroke-width: 1.8;
+
+        }
+
+
+
+        .snake-segment-scale {
+
+          fill: #00f2fe;
+
+          opacity: 0.35;
+
+        }
+
+
+
+        .snake-head-group {
+
+          transform-box: fill-box;
+
+          transform-origin: 0px 0px;
+
+        }
+
+
+
+        .snake-head-shape {
+
+          fill: #0f2922;
+
+          stroke: #00f2fe;
+
+          stroke-width: 2.2;
+
+          stroke-linejoin: round;
+
+        }
+
+
+
+        .snake-head-highlight {
+
+          fill: #00f2fe;
+
+          opacity: 0.28;
+
+        }
+
+
+
+        .snake-eye-bg {
+
+          fill: #f8fafc;
+
+          stroke: #08090c;
+
+          stroke-width: 1.2;
+
+        }
+
+
+
+        .snake-pupil {
+
+          fill: #08090c;
+
+        }
+
+
+
+        .snake-eyelid {
+
+          fill: #0f2922;
+
+          transform-box: fill-box;
+
+          transform-origin: center top;
+
+          transform: scaleY(0);
+
+          transition: transform 0.12s ease-in-out;
+
+        }
+
+
+
+        .snake-cursor-layer.blinking .snake-eyelid {
+
+          transform: scaleY(1);
+
+        }
+
+
+
+        .snake-tongue {
+
+          fill: none;
+
+          stroke: #ff4d6d;
+
+          stroke-width: 2;
+
+          stroke-linecap: round;
+
+          stroke-linejoin: round;
 
           opacity: 0;
 
-          mix-blend-mode: screen;
+          transform-origin: 18px 0px;
+
+          transition: opacity 0.12s ease;
 
         }
 
 
 
-        .cursor-ring.active {
+        .snake-cursor-layer.tongue-out .snake-tongue {
 
-          width: 46px;
+          opacity: 1;
 
-          height: 46px;
-
-          border-color: #00f2fe;
-
-          background: rgba(0, 242, 254, 0.12);
+          animation: snakeTongueFlick 0.34s ease-in-out;
 
         }
 
 
 
-        .cursor-ring.clicking {
+        @keyframes snakeTongueFlick {
 
-          transform: translate3d(var(--ring-x, -100px), var(--ring-y, -100px), 0) scale(0.82);
+          0%   { transform: translateX(0px) scaleX(0.3); }
+
+          45%  { transform: translateX(9px) scaleX(1.15); }
+
+          75%  { transform: translateX(5px) scaleX(0.9); }
+
+          100% { transform: translateX(0px) scaleX(0.3); }
 
         }
 
 
 
-        @media (hover: none), (pointer: coarse) {
+        @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
 
-          .cursor-ring, .mouse-spotlight {
+          .snake-cursor-layer {
 
-            display: none;
+            display: none !important;
 
           }
 
@@ -1076,11 +1210,47 @@
 
 
 
-    <!-- Pointer Spotlight & Custom Cursor Ring -->
+    <!-- Snake / Serpent Character Custom Cursor -->
 
-    <div class="mouse-spotlight" aria-hidden="true"></div>
+    <div class="snake-cursor-layer" id="snakeCursor" aria-hidden="true">
 
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+        <svg class="snake-svg" id="snakeSvg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+
+            <path class="snake-body-path" id="snakeSpinePath" d=""></path>
+
+            <g id="snakeSegmentsGroup"></g>
+
+            <g class="snake-head-group" id="snakeHeadGroup">
+
+                <path class="snake-tongue" id="snakeTongue"
+
+                      d="M 18 0 L 31 0 M 31 0 L 38 -5 M 31 0 L 38 5"></path>
+
+                <path class="snake-head-shape"
+
+                      d="M -14 -11 C -4 -15, 11 -13, 21 -5 C 25 -2, 25 2, 21 5 C 11 13, -4 15, -14 11 C -19 7, -19 -7, -14 -11 Z"></path>
+
+                <path class="snake-head-highlight"
+
+                      d="M -8 -7 C 1 -9, 10 -7, 15 -2 C 9 -3, 1 -4, -8 -2 Z"></path>
+
+                <circle class="snake-eye-bg" cx="5" cy="-7" r="4.4"></circle>
+
+                <circle class="snake-pupil" id="snakePupilL" cx="6.5" cy="-7" r="2.1"></circle>
+
+                <ellipse class="snake-eyelid" cx="5" cy="-7" rx="4.6" ry="4.5"></ellipse>
+
+                <circle class="snake-eye-bg" cx="5" cy="7" r="4.4"></circle>
+
+                <circle class="snake-pupil" id="snakePupilR" cx="6.5" cy="7" r="2.1"></circle>
+
+                <ellipse class="snake-eyelid" cx="5" cy="7" rx="4.6" ry="4.5"></ellipse>
+
+            </g>
+
+        </svg>
+
+    </div>
 
 
 
@@ -1436,8 +1606,6 @@
 
                 <div class="grid grid-cols-1 gap-6">
 
-                    <!-- Video Card FEATURED - 21:9 Horizontal -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0">
 
                         <div class="w-full rounded-xl overflow-hidden bg-black border border-brand-border" style="aspect-ratio: 21 / 9;">
@@ -1484,8 +1652,6 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
 
-                    <!-- Video Card 2: THE LIGHT UPON YOUR FACE (16:9 Widescreen) -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
                         <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
@@ -1519,8 +1685,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 3: Waris Shah Music Video (16:9 Widescreen) -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
@@ -1556,8 +1720,6 @@
 
 
 
-                    <!-- Video Card 9 - 16:9 Horizontal -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
                         <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
@@ -1586,8 +1748,6 @@
 
 
 
-                    <!-- Video Card 10 - 16:9 Horizontal -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
                         <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
@@ -1615,8 +1775,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 11 - 16:9 Horizontal -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
@@ -1664,8 +1822,6 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
 
-                    <!-- Video Card 13: (4:3 HORIZONTAL) -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
@@ -1699,8 +1855,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 1: Action Video (1:1 Square) -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 
@@ -1754,8 +1908,6 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
 
-                    <!-- Video Card 4: COMMERCIAL VERTICAL ELECTRIC CAR AD (9:16 Vertical) -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
@@ -1789,8 +1941,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 5: COMMERCIAL VERTICAL AURABREW AD (9:16 Vertical) -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
@@ -1826,8 +1976,6 @@
 
 
 
-                    <!-- Video Card 6: COMMERCIAL MOHIT FRAGRANCE PRODUCT AD (9:16 Vertical) -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center">
@@ -1862,8 +2010,6 @@
 
 
 
-                    <!-- Video Card 7 — 9:16 Vertical -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
@@ -1891,8 +2037,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 8 — 9:16 Vertical -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
@@ -1922,8 +2066,6 @@
 
 
 
-                    <!-- Video Card 12 — 9:16 Vertical -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
@@ -1952,8 +2094,6 @@
 
 
 
-                    <!-- Video Card 14 — 9:16 Vertical -->
-
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
                         <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
@@ -1981,8 +2121,6 @@
                     </div>
 
 
-
-                    <!-- Video Card 15 — 9:16 Vertical -->
 
                     <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 
@@ -2100,8 +2238,6 @@
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
 
-                <!-- Project Card 1 -->
-
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="episodic horizontal scifi kling" onclick="openProjectModal(1)">
 
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -2136,8 +2272,6 @@
 
 
 
-                <!-- Project Card 2 -->
-
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical veo" onclick="openProjectModal(2)">
 
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -2169,8 +2303,6 @@
                 </div>
 
 
-
-                <!-- Project Card 3 -->
 
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="vertical thriller voice" onclick="openProjectModal(3)">
 
@@ -2204,8 +2336,6 @@
 
 
 
-                <!-- Project Card 4 -->
-
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="spec horizontal highsfield" onclick="openProjectModal(4)">
 
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -2238,8 +2368,6 @@
 
 
 
-                <!-- Project Card 5 -->
-
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="character automation" onclick="openProjectModal(5)">
 
                     <div class="aspect-video relative overflow-hidden bg-gray-900">
@@ -2271,8 +2399,6 @@
                 </div>
 
 
-
-                <!-- Project Card 6 -->
 
                 <div class="project-card card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer" data-category="shorts horizontal historical score colorgrade veo" onclick="openProjectModal(6)">
 
@@ -2312,7 +2438,7 @@
 
 
 
-        <!-- 3C. PRODUCTION ASSETS SHOWCASE (CHARACTERS, SHEETS, ENVIRONMENTS, PROPS) -->
+        <!-- 3C. PRODUCTION ASSETS SHOWCASE -->
 
         <section id="assets" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
 
@@ -2340,8 +2466,6 @@
 
 
 
-            <!-- Asset Category Filter Pills -->
-
             <div class="w-full overflow-x-auto pb-4 mb-8 no-scrollbar">
 
                 <div class="flex items-center gap-2 w-max">
@@ -2365,8 +2489,6 @@
             </div>
 
 
-
-            <!-- Dynamic Assets Grid -->
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="assetsGrid"></div>
 
@@ -2392,8 +2514,6 @@
 
 
 
-                <!-- Vault Main Navigation Tabs -->
-
                 <div class="flex items-center justify-center gap-2 sm:gap-4 border-b border-brand-border mb-8 overflow-x-auto pb-3">
 
                     <button type="button" onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
@@ -2408,8 +2528,6 @@
 
 
 
-                <!-- VAULT TAB 1: 12 PRINCIPLES OF ANIMATION -->
-
                 <div id="vault-principles" class="vault-content space-y-6">
 
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="principlesGrid"></div>
@@ -2417,8 +2535,6 @@
                 </div>
 
 
-
-                <!-- VAULT TAB 2: CAMERA SHOT SIZES (100 SHOTS COMPLETE) -->
 
                 <div id="vault-shots" class="vault-content hidden space-y-6">
 
@@ -2444,8 +2560,6 @@
 
 
 
-                <!-- VAULT TAB 3: LENS FOCAL LENGTH (mm) -->
-
                 <div id="vault-lenses" class="vault-content hidden space-y-6">
 
                     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lensesGrid"></div>
@@ -2453,8 +2567,6 @@
                 </div>
 
 
-
-                <!-- VAULT TAB 4: CAMERA ANGLES & MOVEMENTS -->
 
                 <div id="vault-angles" class="vault-content hidden space-y-6">
 
@@ -2630,8 +2742,6 @@
 
 
 
-            <!-- Category Filter Buttons -->
-
             <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
 
                 <button type="button" onclick="filterModelIndex('all', this)" class="model-filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-accent bg-brand-accent text-black transition-all shrink-0">All (100)</button>
@@ -2651,8 +2761,6 @@
             </div>
 
 
-
-            <!-- Table Target for renderModels2026() -->
 
             <div class="overflow-x-auto rounded-2xl border border-brand-border bg-brand-card">
 
@@ -2764,23 +2872,17 @@
 
 
 
-    <!-- MODAL 1: UNIVERSAL SHOWREEL POPUP (DYNAMIC ASPECT RATIO CONTAINER) -->
+    <!-- MODAL 1: UNIVERSAL SHOWREEL POPUP -->
 
     <div id="showreelModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-20 px-4 pb-4">
 
         <div class="relative w-full flex items-center justify-center">
-
-            <!-- Close Button -->
 
             <button type="button" onclick="closeModal('showreelModal')" class="absolute -top-11 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
 
                 <i class="fa-solid fa-xmark text-base"></i>
 
             </button>
-
-            
-
-            <!-- Dynamic Universal Container -->
 
             <div id="showreelContainer" class="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-brand-border" style="aspect-ratio: 9 / 16;">
 
@@ -2812,7 +2914,7 @@
 
 
 
-    <!-- MODAL 2: PROJECT DETAIL & COMPARISON MODAL (FIXED STICKY HEADER) -->
+    <!-- MODAL 2: PROJECT DETAIL & COMPARISON MODAL -->
 
     <div id="projectModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4 overflow-y-auto">
 
@@ -2843,8 +2945,6 @@
                 <p id="modalDescription" class="text-xs sm:text-sm text-gray-400">Detailed narrative logline goes here.</p>
 
 
-
-                <!-- Linked Project Video Block (Auto Aspect Ratio) -->
 
                 <div id="modalVideoSection" class="hidden space-y-2">
 
@@ -2914,7 +3014,7 @@
 
 
 
-    <!-- MODAL 3: ASSET FULLSCREEN LIGHTBOX MODAL (PLACED OUTSIDE <main> SO z-[70] SITS ABOVE HEADER) -->
+    <!-- MODAL 3: ASSET FULLSCREEN LIGHTBOX MODAL -->
 
     <div id="assetLightboxModal" class="fixed inset-0 z-[70] bg-black/95 backdrop-blur-md hidden flex items-center justify-center pt-24 px-4 pb-4" onclick="if (event.target === this) closeAssetLightbox()">
 
@@ -2972,27 +3072,137 @@
 
     <script>
 
-        // --- MOUSE / POINTER LOGIC ---
+        // --- SNAKE / SERPENT CHARACTER CURSOR LOGIC ---
 
         function initMouseLogic() {
 
             const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-            const ring = document.getElementById('cursorRing');
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            if (isTouch || !ring) return;
+            const layer = document.getElementById('snakeCursor');
+
+            const svg = document.getElementById('snakeSvg');
+
+            const segmentsGroup = document.getElementById('snakeSegmentsGroup');
+
+            const spinePath = document.getElementById('snakeSpinePath');
+
+            const headGroup = document.getElementById('snakeHeadGroup');
+
+            const pupilL = document.getElementById('snakePupilL');
+
+            const pupilR = document.getElementById('snakePupilR');
+
+            if (isTouch || prefersReduced || !layer || !svg || !segmentsGroup || !headGroup) return;
 
 
 
-            let targetX = window.innerWidth * 0.5;
+            const SEGMENT_COUNT = 16;
 
-            let targetY = window.innerHeight * 0.35;
+            const SEGMENT_SPACING = 11;
 
-            let ringX = targetX;
+            const SVG_NS = 'http://www.w3.org/2000/svg';
 
-            let ringY = targetY;
 
-            let isClicking = false;
+
+            let viewportW = window.innerWidth;
+
+            let viewportH = window.innerHeight;
+
+
+
+            const resizeSvg = () => {
+
+                viewportW = window.innerWidth;
+
+                viewportH = window.innerHeight;
+
+                svg.setAttribute('viewBox', `0 0 ${viewportW} ${viewportH}`);
+
+            };
+
+            resizeSvg();
+
+            window.addEventListener('resize', resizeSvg, { passive: true });
+
+
+
+            const points = [];
+
+            const startX = viewportW * 0.5;
+
+            const startY = viewportH * 0.4;
+
+            for (let i = 0; i < SEGMENT_COUNT; i++) {
+
+                points.push({ x: startX - i * SEGMENT_SPACING, y: startY, angle: 0 });
+
+            }
+
+
+
+            const segmentEls = [];
+
+            segmentsGroup.innerHTML = '';
+
+            for (let i = 0; i < SEGMENT_COUNT; i++) {
+
+                const t = i / (SEGMENT_COUNT - 1);
+
+                const radius = Math.max(2.6, 11.5 * (1 - t * 0.78));
+
+
+
+                const g = document.createElementNS(SVG_NS, 'g');
+
+                g.setAttribute('class', 'snake-segment');
+
+
+
+                const bodyCircle = document.createElementNS(SVG_NS, 'circle');
+
+                bodyCircle.setAttribute('class', 'snake-segment-fill');
+
+                bodyCircle.setAttribute('r', radius.toFixed(2));
+
+                g.appendChild(bodyCircle);
+
+
+
+                if (i % 2 === 0) {
+
+                    const scaleDot = document.createElementNS(SVG_NS, 'circle');
+
+                    scaleDot.setAttribute('class', 'snake-segment-scale');
+
+                    scaleDot.setAttribute('r', (radius * 0.42).toFixed(2));
+
+                    g.appendChild(scaleDot);
+
+                }
+
+
+
+                segmentsGroup.appendChild(g);
+
+                segmentEls.push(g);
+
+            }
+
+
+
+            let targetX = startX;
+
+            let targetY = startY;
+
+            let headAngle = 0;
+
+            let hasMoved = false;
+
+            let tongueTimer = null;
+
+            let blinkTimer = null;
 
             let rafId = null;
 
@@ -3002,31 +3212,45 @@
 
 
 
-            const updateRingStyle = () => {
+            const triggerTongue = () => {
 
-                ring.style.setProperty('--ring-x', `${ringX}px`);
+                layer.classList.remove('tongue-out');
 
-                ring.style.setProperty('--ring-y', `${ringY}px`);
+                void layer.offsetWidth;
 
-                const scale = isClicking ? ' scale(0.82)' : '';
+                layer.classList.add('tongue-out');
 
-                ring.style.transform = `translate3d(${ringX - ring.offsetWidth / 2}px, ${ringY - ring.offsetHeight / 2}px, 0)${scale}`;
+                clearTimeout(tongueTimer);
+
+                tongueTimer = setTimeout(() => layer.classList.remove('tongue-out'), 360);
+
+            };
+
+
+
+            const scheduleBlink = () => {
+
+                clearTimeout(blinkTimer);
+
+                const nextDelay = 2400 + Math.random() * 3400;
+
+                blinkTimer = setTimeout(() => {
+
+                    layer.classList.add('blinking');
+
+                    setTimeout(() => {
+
+                        layer.classList.remove('blinking');
+
+                        scheduleBlink();
+
+                    }, 135);
+
+                }, nextDelay);
 
             };
 
-
-
-            const tick = () => {
-
-                ringX += (targetX - ringX) * 0.18;
-
-                ringY += (targetY - ringY) * 0.18;
-
-                updateRingStyle();
-
-                rafId = requestAnimationFrame(tick);
-
-            };
+            scheduleBlink();
 
 
 
@@ -3034,25 +3258,67 @@
 
                 if (e.pointerType !== 'mouse') return;
 
+                const prevX = targetX;
+
+                const prevY = targetY;
+
                 targetX = e.clientX;
 
                 targetY = e.clientY;
 
-                document.documentElement.style.setProperty('--mouse-x', `${targetX}px`);
 
-                document.documentElement.style.setProperty('--mouse-y', `${targetY}px`);
 
-                ring.style.opacity = '1';
+                const dx = targetX - prevX;
+
+                const dy = targetY - prevY;
+
+                if (Math.hypot(dx, dy) > 1.2) {
+
+                    headAngle = Math.atan2(dy, dx);
+
+                }
+
+
+
+                if (!hasMoved) {
+
+                    hasMoved = true;
+
+                    for (let i = 0; i < SEGMENT_COUNT; i++) {
+
+                        points[i].x = targetX - Math.cos(headAngle) * i * SEGMENT_SPACING;
+
+                        points[i].y = targetY - Math.sin(headAngle) * i * SEGMENT_SPACING;
+
+                        points[i].angle = headAngle;
+
+                    }
+
+                }
+
+
+
+                layer.classList.add('visible');
 
 
 
                 const overInteractive = e.target && e.target.closest ? e.target.closest(interactiveSelector) : null;
 
-                ring.classList.toggle('active', Boolean(overInteractive));
+                if (overInteractive && !layer.dataset.hovered) {
+
+                    layer.dataset.hovered = '1';
+
+                    triggerTongue();
+
+                } else if (!overInteractive) {
+
+                    delete layer.dataset.hovered;
+
+                }
 
 
 
-                if (!rafId) rafId = requestAnimationFrame(tick);
+                if (!rafId) rafId = requestAnimationFrame(step);
 
             }, { passive: true });
 
@@ -3062,23 +3328,9 @@
 
                 if (e.pointerType !== 'mouse') return;
 
-                isClicking = true;
+                layer.classList.add('visible');
 
-                ring.classList.add('clicking');
-
-                updateRingStyle();
-
-            }, { passive: true });
-
-
-
-            window.addEventListener('pointerup', () => {
-
-                isClicking = false;
-
-                ring.classList.remove('clicking');
-
-                updateRingStyle();
+                triggerTongue();
 
             }, { passive: true });
 
@@ -3086,7 +3338,7 @@
 
             document.addEventListener('mouseleave', () => {
 
-                ring.style.opacity = '0';
+                layer.classList.remove('visible');
 
             });
 
@@ -3129,6 +3381,152 @@
                 }
 
             });
+
+
+
+            let wavePhase = 0;
+
+
+
+            function step() {
+
+                wavePhase += 0.14;
+
+
+
+                const head = points[0];
+
+                const dx = targetX - head.x;
+
+                const dy = targetY - head.y;
+
+                const dist = Math.hypot(dx, dy);
+
+
+
+                head.x += dx * 0.28;
+
+                head.y += dy * 0.28;
+
+
+
+                if (dist > 2) {
+
+                    const desiredAngle = Math.atan2(dy, dx);
+
+                    let diff = desiredAngle - head.angle;
+
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+
+                    head.angle += diff * 0.25;
+
+                }
+
+
+
+                const perpX = -Math.sin(head.angle);
+
+                const perpY = Math.cos(head.angle);
+
+                const slitherAmp = Math.min(4.2, dist * 0.08 + 0.8);
+
+                const headWaveX = head.x + perpX * Math.sin(wavePhase) * slitherAmp;
+
+                const headWaveY = head.y + perpY * Math.sin(wavePhase) * slitherAmp;
+
+
+
+                const headDeg = (head.angle * 180) / Math.PI;
+
+                headGroup.setAttribute('transform', `translate(${headWaveX.toFixed(2)}, ${headWaveY.toFixed(2)}) rotate(${headDeg.toFixed(2)})`);
+
+
+
+                const lookOffset = Math.min(1.6, dist * 0.015);
+
+                if (pupilL && pupilR) {
+
+                    pupilL.setAttribute('cx', (6.2 + lookOffset).toFixed(2));
+
+                    pupilR.setAttribute('cx', (6.2 + lookOffset).toFixed(2));
+
+                }
+
+
+
+                for (let i = 1; i < SEGMENT_COUNT; i++) {
+
+                    const prev = points[i - 1];
+
+                    const curr = points[i];
+
+                    const sdx = prev.x - curr.x;
+
+                    const sdy = prev.y - curr.y;
+
+                    const sdist = Math.hypot(sdx, sdy) || 0.0001;
+
+                    const angle = Math.atan2(sdy, sdx);
+
+
+
+                    curr.x = prev.x - Math.cos(angle) * SEGMENT_SPACING;
+
+                    curr.y = prev.y - Math.sin(angle) * SEGMENT_SPACING;
+
+                    curr.angle = angle;
+
+
+
+                    const nx = -Math.sin(angle);
+
+                    const ny = Math.cos(angle);
+
+                    const wave = Math.sin(wavePhase - i * 0.55) * (1.2 + i * 0.16);
+
+                    const drawX = curr.x + nx * wave;
+
+                    const drawY = curr.y + ny * wave;
+
+                    const deg = (angle * 180) / Math.PI;
+
+
+
+                    segmentEls[i - 1].setAttribute('transform', `translate(${drawX.toFixed(2)}, ${drawY.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+
+                }
+
+
+
+                if (spinePath) {
+
+                    const coords = [`M ${headWaveX.toFixed(1)} ${headWaveY.toFixed(1)}`];
+
+                    for (let i = 1; i < SEGMENT_COUNT; i++) {
+
+                        const angle = points[i].angle;
+
+                        const nx = -Math.sin(angle);
+
+                        const ny = Math.cos(angle);
+
+                        const wave = Math.sin(wavePhase - i * 0.55) * (1.2 + i * 0.16);
+
+                        coords.push(`L ${(points[i].x + nx * wave).toFixed(1)} ${(points[i].y + ny * wave).toFixed(1)}`);
+
+                    }
+
+                    spinePath.setAttribute('d', coords.join(' '));
+
+                }
+
+
+
+                rafId = requestAnimationFrame(step);
+
+            }
 
         }
 
