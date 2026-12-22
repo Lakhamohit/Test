@@ -83,7 +83,7 @@ stroke-width: 1.8;
 fill: #00f2fe;
 opacity: 0.35;
 }
-/* FIXED: Use SVG view-box (0,0) as the rotation pivot so the head stays attached to the neck at all 360° angles */
+/* Use SVG view-box (0,0) as the rotation pivot so the head stays attached to the neck at all 360° angles */
 .snake-head-group {
 transform-box: view-box;
 transform-origin: 0px 0px;
@@ -549,14 +549,6 @@ border-color: var(--border-color) !important;
 body.theme-active .text-white {
 color: var(--text-color) !important;
 }
-body.theme-active .text-gray-200,
-body.theme-active .text-gray-300 {
-color: color-mix(in srgb, var(--text-color) 88%, transparent) !important;
-}
-body.theme-active .text-gray-400,
-body.theme-active .text-gray-500 {
-color: color-mix(in srgb, var(--text-color) 66%, transparent) !important;
-}
 body.theme-active input,
 body.theme-active input::placeholder {
 color: var(--text-color) !important;
@@ -825,10 +817,10 @@ style="clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);">
 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-400 text-xs font-mono">
 <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-GEN-3 / VEO 3.1 & KLING PIPELINE READY
+GEN-3 / VEO 3.1 &amp; KLING PIPELINE READY
 </div>
 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-Cinematic AI Storytelling & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Pipeline Control</span>
+Cinematic AI Storytelling &amp; <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Pipeline Control</span>
 </h1>
 <p class="text-gray-400 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
 Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Framing • High-Fidelity Sound Stem Mixing.
@@ -862,7 +854,7 @@ Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Fram
 <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-brand-card group shadow-2xl">
 <div id="showreelPreviewFrame" class="relative bg-slate-900 flex items-center justify-center mx-auto w-full overflow-hidden" style="aspect-ratio: 9 / 16; max-height: 520px;">
 <img src="https://i.ytimg.com/vi/A4JoZQmiboo/oar3.jpg?sqp=-oaymwErCJUDEOAESFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLAaSXM6N52Q-3XM_BUEF_Qt6bGySw" alt="Cinematic Preview" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity">
-<button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform">
+<button type="button" onclick="openShowreel(SHOWREEL_VIDEO_URL)" class="absolute w-16 h-16 rounded-full bg-brand-accent/90 text-black flex items-center justify-center text-xl shadow-lg shadow-cyan-500/40 hover:scale-110 transition-transform" aria-label="Play Showreel">
 <i class="fa-solid fa-play ml-1"></i>
 </button>
 </div>
@@ -882,8 +874,8 @@ Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Fram
 <section id="videos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border space-y-14">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 <div>
-<span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Motion & Sound Pipeline</span>
-<h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Cinematic Video & Trailers Showcase</h2>
+<span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Motion &amp; Sound Pipeline</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Cinematic Video &amp; Trailers Showcase</h2>
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Organized by aspect ratio: 21:9 Ultra-Wide, 16:9 Widescreen, 4:3 Classic, 1:1 Square, and 9:16 Vertical.</p>
 </div>
 </div>
@@ -896,7 +888,7 @@ Script-to-Screen Execution • Multi-Angle Character Lock • Camera Motion Fram
 <div class="grid grid-cols-1 gap-6">
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0">
 <div class="w-full rounded-xl overflow-hidden bg-black border border-brand-border" style="aspect-ratio: 21 / 9;">
-<iframe src="https://www.youtube.com/embed/q_jabOsL3JA" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/q_jabOsL3JA" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-2">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -950,7 +942,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/TlyBpUTx8yM" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/TlyBpUTx8yM" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-2">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -963,7 +955,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/Qg-itznl0hc" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/Qg-itznl0hc" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-2">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -976,7 +968,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-4 p-4 min-w-0 flex flex-col">
 <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/7UGv56vJNoc" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/7UGv56vJNoc" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-2">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1087,7 +1079,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/lxfyu5hUul8" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/lxfyu5hUul8" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-1.5">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1100,7 +1092,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/NdTW36APRgY" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/NdTW36APRgY" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-1.5">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1113,7 +1105,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/dNolP9ncN_M" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/dNolP9ncN_M" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-1.5">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1126,7 +1118,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/mRKDu_NaOhs" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/mRKDu_NaOhs" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-1.5">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1139,7 +1131,7 @@ Your browser does not support the video tag.
 </div>
 <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden space-y-3 p-3 min-w-0 flex flex-col">
 <div class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-black border border-brand-border">
-<iframe src="https://www.youtube.com/embed/2YfaQjN7gpc" class="w-full h-full border-0" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/2YfaQjN7gpc" class="w-full h-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <div class="space-y-1.5">
 <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1158,7 +1150,7 @@ Your browser does not support the video tag.
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
 <div>
 <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Production Showcase</h2>
-<p class="text-xs sm:text-sm text-gray-400 mt-1">Categorized generative productions with character lock & prompt breakdowns.</p>
+<p class="text-xs sm:text-sm text-gray-400 mt-1">Categorized generative productions with character lock &amp; prompt breakdowns.</p>
 </div>
 <div class="relative w-full md:w-80">
 <input type="text" id="showcaseSearchInput" onkeyup="handleShowcaseSearch()" placeholder="Search showcase projects..." class="w-full bg-brand-card text-xs text-gray-200 pl-9 pr-4 py-2.5 rounded-full border border-brand-border focus:border-brand-accent focus:outline-none transition-all placeholder-gray-500">
@@ -1173,17 +1165,17 @@ Your browser does not support the video tag.
 <button type="button" onclick="filterProjects('shorts', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Short Films</button>
 <button type="button" onclick="filterProjects('vertical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">9:16 Vertical</button>
 <button type="button" onclick="filterProjects('horizontal', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">16:9 Horizontal</button>
-<button type="button" onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads & Trailers</button>
+<button type="button" onclick="filterProjects('spec', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Spec Ads &amp; Trailers</button>
 <button type="button" onclick="filterProjects('character', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Character Turnarounds</button>
-<button type="button" onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi & Cyberpunk</button>
+<button type="button" onclick="filterProjects('scifi', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Sci-Fi &amp; Cyberpunk</button>
 <button type="button" onclick="filterProjects('historical', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Historical Drama</button>
-<button type="button" onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller & Micro-Dramas</button>
+<button type="button" onclick="filterProjects('thriller', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Thriller &amp; Micro-Dramas</button>
 <button type="button" onclick="filterProjects('environments', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Environment Plates</button>
 <button type="button" onclick="filterProjects('motion', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Camera Motion Control</button>
-<button type="button" onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX & Composition</button>
+<button type="button" onclick="filterProjects('vfx', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">VFX &amp; Composition</button>
 <button type="button" onclick="filterProjects('colorgrade', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">35mm Kodak Stock Grade</button>
-<button type="button" onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice & Dubbing</button>
-<button type="button" onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music & Sound Stems</button>
+<button type="button" onclick="filterProjects('voice', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">AI Voice &amp; Dubbing</button>
+<button type="button" onclick="filterProjects('score', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Music &amp; Sound Stems</button>
 <button type="button" onclick="filterProjects('kling', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Kling 3.0 Omni</button>
 <button type="button" onclick="filterProjects('veo', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Google Veo 3.1</button>
 <button type="button" onclick="filterProjects('highsfield', this)" class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-brand-border bg-brand-card text-gray-300 hover:border-brand-accent transition-all shrink-0">Highsfield AI</button>
@@ -1231,7 +1223,7 @@ Your browser does not support the video tag.
 </div>
 <div class="p-5 space-y-3">
 <h3 class="text-lg font-bold text-white">CHRONOS: MICRO-DRAMA</h3>
-<p class="text-xs text-gray-400 line-clamp-2">Fast-paced vertical episodic trailer optimized for TikTok & Shorts with synthetic audio dialogue.</p>
+<p class="text-xs text-gray-400 line-clamp-2">Fast-paced vertical episodic trailer optimized for TikTok &amp; Shorts with synthetic audio dialogue.</p>
 <div class="flex flex-wrap gap-1.5 pt-2">
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Runway Gen-3</span>
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">Suno AI</span>
@@ -1261,7 +1253,7 @@ Your browser does not support the video tag.
 </div>
 <div class="p-5 space-y-3">
 <h3 class="text-lg font-bold text-white">AGENT MAYA: TURNAROUNDS</h3>
-<p class="text-xs text-gray-400 line-clamp-2">Multi-angle facial & costume turnaround sheet proving character consistency across 50+ scenes.</p>
+<p class="text-xs text-gray-400 line-clamp-2">Multi-angle facial &amp; costume turnaround sheet proving character consistency across 50+ scenes.</p>
 <div class="flex flex-wrap gap-1.5 pt-2">
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">SDXL Lora</span>
 <span class="text-[10px] bg-brand-dark px-2.5 py-1 rounded-md text-gray-300 border border-brand-border font-mono">FaceID</span>
@@ -1290,7 +1282,7 @@ Your browser does not support the video tag.
 <section id="assets" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-brand-border">
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
 <div>
-<span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Pre-Production & Continuity</span>
+<span class="text-xs font-mono text-brand-accent tracking-widest uppercase">Pre-Production &amp; Continuity</span>
 <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">Production Assets Vault</h2>
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Characters, turnaround sheets, empty environment plates, hero props, and prop sheets.</p>
 </div>
@@ -1324,7 +1316,7 @@ Your browser does not support the video tag.
 <button type="button" onclick="switchVaultTab('principles')" id="tab-principles" class="vault-tab-btn active px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-brand-accent bg-brand-card border border-brand-accent">Principles of Animation</button>
 <button type="button" onclick="switchVaultTab('shots')" id="tab-shots" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Camera Shot Sizes (100)</button>
 <button type="button" onclick="switchVaultTab('lenses')" id="tab-lenses" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Focal Length (mm)</button>
-<button type="button" onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles & Motions</button>
+<button type="button" onclick="switchVaultTab('angles')" id="tab-angles" class="vault-tab-btn px-4 py-2 rounded-xl font-medium text-xs sm:text-sm text-gray-400 hover:text-white border border-transparent">Angles &amp; Motions</button>
 </div>
 <div id="vault-principles" class="vault-content space-y-6">
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="principlesGrid"></div>
@@ -1336,7 +1328,7 @@ Your browser does not support the video tag.
 <button type="button" onclick="filterShotsSubject('face', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Person Face</button>
 <button type="button" onclick="filterShotsSubject('character', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Full Character</button>
 <button type="button" onclick="filterShotsSubject('environment', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Environment</button>
-<button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props & Detail</button>
+<button type="button" onclick="filterShotsSubject('prop', this)" class="shot-sub-filter text-[11px] px-3 py-1 rounded-full bg-brand-card text-gray-300 border border-brand-border">Props &amp; Detail</button>
 </div>
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="shotsGrid"></div>
 </div>
@@ -1351,14 +1343,14 @@ Your browser does not support the video tag.
 <!-- 5. PRODUCTION PIPELINE & TECH STACK -->
 <section id="pipeline" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="text-center max-w-2xl mx-auto mb-12">
-<h2 class="text-2xl sm:text-3xl font-bold text-white">Generative Toolchain & Stack</h2>
+<h2 class="text-2xl sm:text-3xl font-bold text-white">Generative Toolchain &amp; Stack</h2>
 <p class="text-xs sm:text-sm text-gray-400 mt-1">Multi-tool orchestration for maximum character consistency and cinematic dynamic motion control.</p>
 </div>
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-video text-brand-accent text-2xl"></i>
 <h4 class="text-xs font-bold text-white">Kling 3.0 Omni</h4>
-<p class="text-[10px] text-gray-400">Physics & Motion</p>
+<p class="text-[10px] text-gray-400">Physics &amp; Motion</p>
 </div>
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-person-running text-brand-gold text-2xl"></i>
@@ -1383,12 +1375,12 @@ Your browser does not support the video tag.
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-palette text-brand-gold text-2xl"></i>
 <h4 class="text-xs font-bold text-white">Midjourney v6</h4>
-<p class="text-[10px] text-gray-400">Concept Art & Storyboards</p>
+<p class="text-[10px] text-gray-400">Concept Art &amp; Storyboards</p>
 </div>
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-music text-brand-gold text-2xl"></i>
 <h4 class="text-xs font-bold text-white">Suno AI</h4>
-<p class="text-[10px] text-gray-400">Cinematic Score & Beats</p>
+<p class="text-[10px] text-gray-400">Cinematic Score &amp; Beats</p>
 </div>
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-wand-magic-sparkles text-brand-gold text-2xl"></i>
@@ -1398,11 +1390,11 @@ Your browser does not support the video tag.
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-microphone text-purple-400 text-2xl"></i>
 <h4 class="text-xs font-bold text-white">ElevenLabs</h4>
-<p class="text-[10px] text-gray-400">Dubbing & Voice Lock</p>
+<p class="text-[10px] text-gray-400">Dubbing &amp; Voice Lock</p>
 </div>
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-layer-group text-green-400 text-2xl"></i>
-<h4 class="text-xs font-bold text-white">SDXL & ControlNet</h4>
+<h4 class="text-xs font-bold text-white">SDXL &amp; ControlNet</h4>
 <p class="text-[10px] text-gray-400">Character Turnarounds</p>
 </div>
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
@@ -1413,7 +1405,7 @@ Your browser does not support the video tag.
 <div class="p-4 bg-brand-card rounded-xl border border-brand-border text-center space-y-2">
 <i class="fa-solid fa-sliders text-cyan-400 text-2xl"></i>
 <h4 class="text-xs font-bold text-white">Premiere / AE</h4>
-<p class="text-[10px] text-gray-400">Color Grading & Edit</p>
+<p class="text-[10px] text-gray-400">Color Grading &amp; Edit</p>
 </div>
 </div>
 </section>
@@ -1461,7 +1453,7 @@ Your browser does not support the video tag.
 <button type="button" onclick="copyToClipboard('lakhwinderdasslakha10@gmail.com', 'Email copied!')" class="px-6 py-3.5 rounded-full bg-brand-dark text-gray-300 border border-brand-border hover:border-brand-accent text-sm font-medium transition-all">
 Copy Email
 </button>
-<div id="interviewAvailabilityBox" class="max-w-xl mx-auto mt-6 p-4 rounded-xl bg-brand-dark border border-brand-border text-left text-xs font-mono text-gray-300 space-y-2">
+<div id="interviewAvailabilityBox" class="w-full max-w-xl mx-auto mt-6 p-4 rounded-xl bg-brand-dark border border-brand-border text-left text-xs font-mono text-gray-300 space-y-2">
 <div class="flex items-center justify-between gap-2">
 <span class="text-brand-accent uppercase">Interview Availability (10:00 AM – 10:00 PM)</span>
 <button type="button" onclick="copyToClipboard(INTERVIEW_AVAILABILITY.formatForHR(5), 'HR availability copied!')" class="text-[11px] px-2.5 py-1 rounded bg-brand-card border border-brand-border hover:border-brand-accent text-white">
@@ -1476,8 +1468,8 @@ Copy for HR
 </main>
 <!-- FOOTER -->
 <footer class="pt-12 pb-28 bg-brand-dark border-t border-brand-border text-xs text-gray-500">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:pr-48">
-<p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets & prompt blueprints protected.</p>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 lg:pr-28">
+<p>© 2026 ML AI FILMMAKER FILMS. All AI generated assets &amp; prompt blueprints protected.</p>
 <div class="flex items-center gap-6">
 <a href="https://lakhamohit.github.io/ML_AI_FILMMAKER/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">ML AI FILMMAKER</a>
 <a href="https://www.youtube.com/@mohitaiuniverse" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent">YouTube</a>
@@ -1488,7 +1480,7 @@ Copy for HR
 <!-- MODAL 1: UNIVERSAL SHOWREEL POPUP -->
 <div id="showreelModal" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center pt-20 px-4 pb-4">
 <div class="relative w-full flex items-center justify-center">
-<button type="button" onclick="closeModal('showreelModal')" class="absolute -top-11 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all">
+<button type="button" onclick="closeModal('showreelModal')" class="absolute -top-11 right-0 sm:right-4 z-10 w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-all" aria-label="Close showreel modal">
 <i class="fa-solid fa-xmark text-base"></i>
 </button>
 <div id="showreelContainer" class="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-brand-border" style="aspect-ratio: 9 / 16;">
@@ -1513,7 +1505,7 @@ allowfullscreen>
 <span id="modalCategoryBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40">CATEGORY</span>
 <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white mt-1">Project Title</h2>
 </div>
-<button type="button" onclick="closeModal('projectModal')" class="w-10 h-10 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white hover:border-brand-accent flex items-center justify-center transition-all shrink-0">
+<button type="button" onclick="closeModal('projectModal')" class="w-10 h-10 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white hover:border-brand-accent flex items-center justify-center transition-all shrink-0" aria-label="Close project modal">
 <i class="fa-solid fa-xmark text-lg"></i>
 </button>
 </div>
@@ -1527,7 +1519,7 @@ allowfullscreen>
 <div id="modalVideoFrame" class="w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center" style="aspect-ratio: 16 / 9;"></div>
 </div>
 <div>
-<h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE & CLEANUP</h4>
+<h4 class="text-xs font-mono text-brand-accent mb-2">BEFORE/AFTER: RAW PLATE VS FINAL COLOR GRADE &amp; CLEANUP</h4>
 <div class="comparison-slider h-64 sm:h-80 rounded-xl border border-brand-border" id="sliderBox">
 <img id="afterImage" src="" alt="Final graded plate" class="w-full h-full object-cover">
 <div class="comparison-before" id="beforeBox">
@@ -1543,7 +1535,7 @@ allowfullscreen>
 <div id="modalGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 max-h-96 overflow-y-auto p-1"></div>
 </div>
 <div class="bg-brand-dark p-4 rounded-xl border border-brand-border space-y-2">
-<span class="text-xs font-mono text-brand-gold">PRODUCTION TOOLCHAIN & SPECIFICATIONS</span>
+<span class="text-xs font-mono text-brand-gold">PRODUCTION TOOLCHAIN &amp; SPECIFICATIONS</span>
 <p id="modalTechStack" class="text-xs font-mono text-gray-300">Kling 3.0 Omni • Kodak Vision3 500T • Multi-Angle Character Lock</p>
 </div>
 </div>
@@ -1557,7 +1549,7 @@ allowfullscreen>
 <span id="lightboxAssetBadge" class="text-[10px] font-mono px-2.5 py-1 rounded bg-brand-accent/20 text-brand-accent border border-brand-accent/40 uppercase">ASSET</span>
 <h3 id="lightboxAssetTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Asset Title</h3>
 </div>
-<button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center shrink-0">
+<button type="button" onclick="closeAssetLightbox()" class="w-9 h-9 rounded-full bg-brand-dark border border-brand-border text-gray-300 hover:text-white flex items-center justify-center shrink-0" aria-label="Close asset lightbox">
 <i class="fa-solid fa-xmark"></i>
 </button>
 </div>
@@ -1574,8 +1566,16 @@ allowfullscreen>
 <div id="toast" class="fixed bottom-6 right-6 z-[80] bg-brand-accent text-black font-semibold text-xs px-4 py-2.5 rounded-lg shadow-xl translate-y-20 opacity-0 transition-all duration-300">
 Notification Message
 </div>
-<!-- JAVASCRIPT LOGIC DATABASE & UI FUNCTIONS -->
 <script>
+function escapeHtml(str = '') {
+return String(str)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+
 // --- LEFT-SIDE SCROLL LEVEL RAIL LOGIC ---
 function initLevelRail() {
 const rail = document.getElementById('levelRail');
@@ -1612,7 +1612,6 @@ const secTop = sec.getBoundingClientRect().top + scrollY;
 if (secTop <= marker) activeIdx = idx;
 }
 });
-// At the very bottom of the page, snap to the final level
 if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
 activeIdx = nodes.length - 1;
 }
@@ -1642,6 +1641,7 @@ window.addEventListener('scroll', update, { passive: true });
 window.addEventListener('resize', update, { passive: true });
 update();
 }
+
 // --- SNAKE / SERPENT CHARACTER CURSOR LOGIC ---
 function initMouseLogic() {
 const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -1756,7 +1756,6 @@ triggerTongue();
 document.addEventListener('mouseleave', () => {
 layer.classList.remove('visible');
 });
-// Subtle 3D tilt on cards driven by pointer position
 document.addEventListener('mousemove', (e) => {
 const card = e.target && e.target.closest ? e.target.closest('.card-hover-effect') : null;
 if (!card) return;
@@ -1833,6 +1832,7 @@ spinePath.setAttribute('d', coords.join(' '));
 rafId = requestAnimationFrame(step);
 }
 }
+
 // --- DEV NOTICE WRAP / UNWRAP (COLLAPSE & EXPAND) ---
 function toggleDevNotice(e) {
 if (e) e.stopPropagation();
@@ -1855,9 +1855,10 @@ if (notice.classList.contains('collapsed')) {
 toggleDevNotice(e);
 }
 }
+
 // --- THEME SWITCHER LOGIC ---
 const palettes = {
-system: { bg: '#08090c', text: '#ebf0ec', isLight: true },
+system: { bg: '#08090c', text: '#ebf0ec', isLight: false },
 dark: { bg: '#08090c', text: '#f3f4f6', isLight: false },
 light: { bg: '#f3f4f6', text: '#08090c', isLight: true },
 maroon: { bg: '#2b090c', text: '#f3f4f6', isLight: false },
@@ -1927,10 +1928,13 @@ mode === 'system' ? 'System' : mode.charAt(0).toUpperCase() + mode.slice(1);
 document.querySelectorAll('.mode-chip, .swatch-btn').forEach(el => {
 el.classList.toggle('active', el.dataset.mode === mode);
 });
+const menu = document.getElementById('themeMenu');
+if (menu) menu.classList.remove('open');
 }
 systemMediaQuery.addEventListener('change', () => {
 if (currentMode === 'system') setTheme('system');
 });
+
 // --- 1. ANIMATION PRINCIPLES DATA ---
 const animationPrinciples = [
 { name: "1. Squash and Stretch", desc: "Flexibility & weight recoil in facial muscles or bouncing props.", icon: "fa-compress" },
@@ -1946,6 +1950,7 @@ const animationPrinciples = [
 { name: "11. Solid Drawing / 3D Volume", desc: "Maintaining spatial consistency across multi-angle shots.", icon: "fa-cube" },
 { name: "12. Appeal", desc: "Charismatic character lock and design aesthetic appeal.", icon: "fa-star" }
 ];
+
 // --- 2. COMPLETE 100 CINEMATIC SHOT TYPES DATABASE ---
 const shotTypes = [
 { name: "Extreme Wide Shot (EWS)", size: "Extreme Wide", subject: "environment", desc: "Subject appears microscopic within a vast environment." },
@@ -2049,6 +2054,7 @@ const shotTypes = [
 { name: "Silhouette Backlight", size: "Rim Glow", subject: "character", desc: "Subject outlined by strong rim backlighting." },
 { name: "Freeze-Frame Shot", size: "Frozen Motion", subject: "character", desc: "Captures a high-speed action moment frozen in time." }
 ];
+
 // --- 3. LENSES DATA ---
 const lenses = [
 { mm: "8mm - 14mm", type: "Fisheye Ultra-Wide", desc: "Extreme spherical distortion & expansive spatial FOV." },
@@ -2058,6 +2064,7 @@ const lenses = [
 { mm: "85mm - 105mm", type: "Portrait & Bokeh", desc: "Flattering facial geometry with creamy background separation." },
 { mm: "135mm - 300mm", type: "Telephoto Compression", desc: "Pulls background elements right up against the character." }
 ];
+
 // --- 4. CAMERA ANGLES & MOVEMENTS DATA ---
 const cameraAngles = [
 { title: "Eye-Level Shot", cat: "Angle", desc: "Neutral camera height creating direct viewer empathy." },
@@ -2070,66 +2077,68 @@ const cameraAngles = [
 { title: "Orbital Tracking 360", cat: "Motion", desc: "Camera rotates completely around character focal point." },
 { title: "Whip Pan", cat: "Motion", desc: "Rapid rotational pan creating motion blur scene transition." }
 ];
+
 // --- 5. RENDER FUNCTIONS ---
 function renderPrinciples() {
 const container = document.getElementById('principlesGrid');
-if(container) {
+if (container) {
 container.innerHTML = animationPrinciples.map(p => `
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-brand-accent flex items-center justify-center text-lg">
-<i class="fa-solid ${p.icon}"></i>
+<i class="fa-solid ${escapeHtml(p.icon)}"></i>
 </div>
-<h3 class="text-sm font-bold text-white">${p.name}</h3>
+<h3 class="text-sm font-bold text-white">${escapeHtml(p.name)}</h3>
 </div>
-<p class="text-xs text-gray-400 leading-relaxed">${p.desc}</p>
+<p class="text-xs text-gray-400 leading-relaxed">${escapeHtml(p.desc)}</p>
 </div>
 `).join('');
 }
 }
 function renderShots(filterSubject = 'all') {
 const container = document.getElementById('shotsGrid');
-if(container) {
+if (container) {
 const filtered = filterSubject === 'all' ? shotTypes : shotTypes.filter(s => s.subject === filterSubject);
 container.innerHTML = filtered.map(s => `
-<div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect vault-card" data-title="s.name.toLowerCase()"data-desc="{s.desc.toLowerCase()}">
+<div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect vault-card" data-title="escapeHtml(s.name.toLowerCase())"data-desc="{escapeHtml(s.desc.toLowerCase())}">
 <div class="flex items-center justify-between">
-<span class="text-[10px] font-mono text-brand-gold bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30 uppercase">${s.size}</span>
-<span class="text-[10px] font-mono text-gray-400 uppercase">${s.subject}</span>
+<span class="text-[10px] font-mono text-brand-gold bg-amber-950/40 px-2 py-0.5 rounded border border-amber-500/30 uppercase">${escapeHtml(s.size)}</span>
+<span class="text-[10px] font-mono text-gray-400 uppercase">${escapeHtml(s.subject)}</span>
 </div>
-<h3 class="text-base font-bold text-white">${s.name}</h3>
-<p class="text-xs text-gray-400 leading-relaxed">${s.desc}</p>
+<h3 class="text-base font-bold text-white">${escapeHtml(s.name)}</h3>
+<p class="text-xs text-gray-400 leading-relaxed">${escapeHtml(s.desc)}</p>
 </div>
 `).join('');
 }
 }
 function renderLenses() {
 const container = document.getElementById('lensesGrid');
-if(container) {
+if (container) {
 container.innerHTML = lenses.map(l => `
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
 <div class="flex items-center justify-between">
-<span class="text-xl font-mono font-bold text-brand-accent">${l.mm}</span>
+<span class="text-xl font-mono font-bold text-brand-accent">${escapeHtml(l.mm)}</span>
 <span class="text-[10px] font-mono text-gray-400 border border-brand-border px-2 py-0.5 rounded">LENS</span>
 </div>
-<h3 class="text-sm font-bold text-white">${l.type}</h3>
-<p class="text-xs text-gray-400 leading-relaxed">${l.desc}</p>
+<h3 class="text-sm font-bold text-white">${escapeHtml(l.type)}</h3>
+<p class="text-xs text-gray-400 leading-relaxed">${escapeHtml(l.desc)}</p>
 </div>
 `).join('');
 }
 }
 function renderAngles() {
 const container = document.getElementById('anglesGrid');
-if(container) {
+if (container) {
 container.innerHTML = cameraAngles.map(a => `
 <div class="bg-brand-card p-5 rounded-2xl border border-brand-border space-y-3 card-hover-effect">
-<span class="text-[10px] font-mono text-purple-400 bg-purple-950/40 px-2 py-0.5 rounded border border-purple-500/30 uppercase">${a.cat}</span>
-<h3 class="text-base font-bold text-white">${a.title}</h3>
-<p class="text-xs text-gray-400 leading-relaxed">${a.desc}</p>
+<span class="text-[10px] font-mono text-purple-400 bg-purple-950/40 px-2 py-0.5 rounded border border-purple-500/30 uppercase">${escapeHtml(a.cat)}</span>
+<h3 class="text-base font-bold text-white">${escapeHtml(a.title)}</h3>
+<p class="text-xs text-gray-400 leading-relaxed">${escapeHtml(a.desc)}</p>
 </div>
 `).join('');
 }
 }
+
 // --- 6. TAB SWITCHING LOGIC ---
 function switchVaultTab(tabName) {
 document.querySelectorAll('.vault-content').forEach(el => el.classList.add('hidden'));
@@ -2147,10 +2156,9 @@ document.querySelectorAll('.shot-sub-filter').forEach(btn => {
 btn.classList.remove('bg-brand-accent', 'text-black', 'font-semibold');
 btn.classList.add('bg-brand-card', 'text-gray-300');
 });
-const target = btnEl || (typeof event !== 'undefined' && event ? event.target : null);
-if (target) {
-target.classList.add('bg-brand-accent', 'text-black', 'font-semibold');
-target.classList.remove('bg-brand-card', 'text-gray-300');
+if (btnEl) {
+btnEl.classList.add('bg-brand-accent', 'text-black', 'font-semibold');
+btnEl.classList.remove('bg-brand-card', 'text-gray-300');
 }
 renderShots(subject);
 }
@@ -2159,10 +2167,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 btn.classList.remove('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
 btn.classList.add('bg-brand-card', 'text-gray-300', 'border-brand-border');
 });
-const target = btnEl || (typeof event !== 'undefined' && event ? event.currentTarget : null);
-if (target) {
-target.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
-target.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
+if (btnEl) {
+btnEl.classList.add('active', 'bg-brand-accent', 'text-black', 'border-brand-accent');
+btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
 }
 const cards = document.querySelectorAll('.project-card');
 cards.forEach(card => {
@@ -2170,6 +2177,7 @@ const cardCategories = (card.getAttribute('data-category') || '').trim().split(/
 card.style.display = (cat === 'all' || cardCategories.includes(cat)) ? 'block' : 'none';
 });
 }
+
 // --- 7. UNIVERSAL SHOWREEL: AUTOMATIC ASPECT-RATIO DETECTION ---
 const SHOWREEL_VIDEO_URL = 'https://www.youtube.com/embed/A4JoZQmiboo';
 const SHOWREEL_ASPECT_RATIO = 9 / 16;
@@ -2233,6 +2241,7 @@ applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
 console.warn('Could not detect showreel aspect ratio:', error);
 }
 }
+
 // --- 8. PROJECT MODAL & GALLERY BUILDER ---
 const galleryRatios = ["1:1", "16:9", "9:16", "4:3", "3:2", "2:3", "3:4", "4:5", "21:9", "5:4"];
 function makeProjectGallery(folder) {
@@ -2363,14 +2372,20 @@ videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-b
 };
 videoFrame.appendChild(vid);
 } else {
-videoSection.classList.add('hidden');
 videoFrame.innerHTML = '';
+const iframe = document.createElement('iframe');
+iframe.src = data.videoUrl;
+iframe.className = 'w-full h-full border-0';
+iframe.loading = 'lazy';
+iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+iframe.allowFullscreen = true;
+videoFrame.appendChild(iframe);
 }
 document.getElementById('beforeBox').style.width = '50%';
 document.getElementById('sliderHandle').style.left = '50%';
 const galleryContainer = document.getElementById('modalGalleryGrid');
 galleryContainer.innerHTML = '';
-if(data.gallery) {
+if (data.gallery) {
 data.gallery.forEach((item) => {
 const tile = document.createElement('div');
 tile.className = 'relative group overflow-hidden rounded-lg border border-brand-border bg-black min-w-0';
@@ -2407,6 +2422,7 @@ const videoFrame = document.getElementById('modalVideoFrame');
 if (videoFrame) videoFrame.innerHTML = '';
 }
 }
+
 // --- 9. REAL-TIME SEARCH LOGIC ---
 function handleGlobalSearch(sourceEl) {
 const desktopInput = document.getElementById('globalSearchInput');
@@ -2429,6 +2445,9 @@ const title = card.getAttribute('data-title') || '';
 const desc = card.getAttribute('data-desc') || '';
 card.style.display = (query === '' || title.includes(query) || desc.includes(query)) ? 'block' : 'none';
 });
+document.querySelectorAll('.model-2026-row').forEach(row => {
+row.style.display = (query === '' || row.innerText.toLowerCase().includes(query)) ? '' : 'none';
+});
 }
 function handleShowcaseSearch() {
 const query = document.getElementById('showcaseSearchInput').value.toLowerCase().trim();
@@ -2436,6 +2455,7 @@ document.querySelectorAll('.project-card').forEach(card => {
 card.style.display = (query === '' || card.innerText.toLowerCase().includes(query)) ? 'block' : 'none';
 });
 }
+
 // --- 10. UTILITY HELPERS ---
 function copyToClipboard(text, msg) {
 if (navigator.clipboard && window.isSecureContext) {
@@ -2488,6 +2508,7 @@ window.addEventListener('pointermove', (e) => {
 if (isDragging) updateSlider(e.clientX);
 });
 }
+
 // --- 2026 AI MODELS DIRECTORY (100 ENTRIES) ---
 const models2026Registry = [
 { num: 1, cat: "llm", catLabel: "LLM / Multimodal / Reasoning", model: "GPT-6.2 Astra", dev: "OpenAI" },
@@ -2676,13 +2697,13 @@ if (description) description.textContent = 'Filter across LLMs, image, video, au
 }
 tbody.innerHTML = rows.map(r => `
 <tr class="model-2026-row hover:bg-brand-dark/70 transition-colors">
-<td class="py-2.5 px-4 text-brand-gold font-bold">${r.num}</td>
-<td class="py-2.5 px-4 text-[11px] text-cyan-400">${r.catLabel}</td>
+<td class="py-2.5 px-4 text-brand-gold font-bold">${escapeHtml(r.num)}</td>
+<td class="py-2.5 px-4 text-[11px] text-cyan-400">${escapeHtml(r.catLabel)}</td>
 <td class="py-2.5 px-4 text-white font-semibold">
-${r.model}
-${r.tag ? `<span class="ml-2 inline-block rounded-full border border-brand-border px-2 py-0.5 text-[9px] font-medium text-gray-400 align-middle">${r.tag}</span>` : ''}
+${escapeHtml(r.model)}
+${r.tag ? `<span class="ml-2 inline-block rounded-full border border-brand-border px-2 py-0.5 text-[9px] font-medium text-gray-400 align-middle">${escapeHtml(r.tag)}</span>` : ''}
 </td>
-<td class="py-2.5 px-4 text-gray-400">${r.dev}</td>
+<td class="py-2.5 px-4 text-gray-400">${escapeHtml(r.dev)}</td>
 </tr>
 `).join('');
 }
@@ -2697,6 +2718,7 @@ btnEl.classList.remove('bg-brand-card', 'text-gray-300', 'border-brand-border');
 }
 renderModels2026(cat);
 }
+
 // --- PRODUCTION ASSETS DATABASE ---
 const productionAssets = [
 {
@@ -2758,9 +2780,11 @@ let activeAssetCategory = 'all';
 function normalizeDropboxUrl(url) {
 if (!url) return '';
 if (url.includes('dropbox.com')) {
-return url
-.replace(/([?&])dl=[01]/g, '$1raw=1')
-.replace(/^(?!.*[?&]raw=1)(.*)$/, (match) => match + (match.includes('?') ? '&raw=1' : '?raw=1'));
+let normalized = url.replace(/([?&])dl=[01]/g, '$1raw=1');
+if (!/[?&]raw=1(?:&|$)/.test(normalized)) {
+normalized += normalized.includes('?') ? '&raw=1' : '?raw=1';
+}
+return normalized;
 }
 return url;
 }
@@ -2795,19 +2819,20 @@ return;
 }
 grid.innerHTML = filtered.map((item) => {
 const directSrc = normalizeDropboxUrl(item.dropboxUrl);
+const assetIdx = productionAssets.indexOf(item);
 return `
-<div class="card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer flex flex-col" onclick="openAssetLightbox(${productionAssets.indexOf(item)})">
-<div class="relative bg-neutral-900 overflow-hidden flex items-center justify-center" style="aspect-ratio: ${item.ratio || '16 / 9'}; max-height: 360px;">
-<img src="directSrc"alt="{item.title}" loading="lazy" class="w-full h-full object-contain">
-<div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">${item.badge}</div>
+<div class="card-hover-effect bg-brand-card rounded-2xl border border-brand-border overflow-hidden cursor-pointer flex flex-col" onclick="openAssetLightbox(${assetIdx})">
+<div class="relative bg-neutral-900 overflow-hidden flex items-center justify-center" style="aspect-ratio: ${escapeHtml(item.ratio || '16 / 9')}; max-height: 360px;">
+<img src="escapeHtml(directSrc)"alt="{escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-contain">
+<div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-brand-accent border border-cyan-500/30">${escapeHtml(item.badge)}</div>
 <div class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-gray-300 border border-brand-border"><i class="fa-solid fa-expand mr-1"></i>INSPECT</div>
 </div>
 <div class="p-5 space-y-2 flex-1 flex flex-col justify-between">
 <div>
-<h3 class="text-base font-bold text-white">${item.title}</h3>
-<p class="text-xs text-gray-400 mt-1 line-clamp-2">${item.desc}</p>
+<h3 class="text-base font-bold text-white">${escapeHtml(item.title)}</h3>
+<p class="text-xs text-gray-400 mt-1 line-clamp-2">${escapeHtml(item.desc)}</p>
 </div>
-<div class="pt-2 border-t border-brand-border/60 text-[10px] font-mono text-brand-gold">${item.meta}</div>
+<div class="pt-2 border-t border-brand-border/60 text-[10px] font-mono text-brand-gold">${escapeHtml(item.meta)}</div>
 </div>
 </div>
 `;
@@ -2827,6 +2852,7 @@ function closeAssetLightbox() {
 document.getElementById('assetLightboxModal').classList.add('hidden');
 document.getElementById('lightboxAssetImg').src = '';
 }
+
 // --- INTERVIEW AVAILABILITY ---
 const INTERVIEW_AVAILABILITY = {
 timezone: 'IST (UTC+5:30)',
@@ -2865,6 +2891,7 @@ const dates = this.getUpcomingDates(daysAhead)
 return `Available for interviews across upcoming dates:\n• ${dates}`;
 }
 };
+
 // --- INITIALIZATION ON LOAD ---
 window.addEventListener('DOMContentLoaded', async () => {
 initMouseLogic();
@@ -2889,6 +2916,7 @@ applyShowreelAspectRatio(ratio);
 applyShowreelAspectRatio(SHOWREEL_ASPECT_RATIO || (16 / 9));
 }
 });
+
 // Close modals when clicking outside or pressing Escape
 document.addEventListener('click', (e) => {
 const showreelModal = document.getElementById('showreelModal');
@@ -2907,6 +2935,7 @@ closeModal('projectModal');
 closeAssetLightbox();
 }
 });
+
 // Protection Shortcuts
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('keydown', (e) => {
