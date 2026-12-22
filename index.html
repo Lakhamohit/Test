@@ -41,7 +41,6 @@ mono: ['"Courier New"', 'Courier', 'monospace']
 --accent-dot: #f3f4f6;
 --mouse-x: 50vw;
 --mouse-y: 35vh;
---level-progress: 0%;
 }
 /* Snake / Serpent Character Custom Cursor */
 .snake-cursor-layer {
@@ -256,11 +255,11 @@ box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-color);
 /* Left-Side Under-Development Notice (Collapsible / Wrap & Unwrap) */
 .dev-notice {
 position: fixed;
-left: 12px;
-top: 94px;
+left: 16px;
+top: 96px;
 z-index: 35;
-max-width: min(260px, calc(100vw - 24px));
-padding: 9px 12px;
+max-width: min(290px, calc(100vw - 32px));
+padding: 10px 14px;
 border-radius: 12px;
 border: 1px solid rgba(255, 183, 3, 0.45);
 border-left: 3px solid #ffb703;
@@ -274,7 +273,7 @@ transition: width 0.25s ease, max-width 0.25s ease, padding 0.25s ease, border-r
 .dev-notice.collapsed {
 width: fit-content;
 max-width: fit-content;
-padding: 7px 11px;
+padding: 8px 12px;
 border-radius: 999px;
 }
 .dev-notice-badge {
@@ -342,143 +341,6 @@ max-width: none;
 right: auto;
 max-width: fit-content;
 }
-}
-/* Compact Left-Side Scroll Level Progress Rail (Reveals names as dots complete) */
-.level-rail {
-position: fixed;
-left: 10px;
-top: 56%;
-transform: translateY(-50%);
-z-index: 34;
-display: flex;
-flex-direction: column;
-gap: 6px;
-padding: 8px 7px;
-border-radius: 999px;
-background: color-mix(in srgb, var(--bg-color, #08090c) 82%, transparent);
-border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
-backdrop-filter: blur(10px);
--webkit-backdrop-filter: blur(10px);
-box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-transition: border-radius 0.22s ease, padding 0.22s ease, border-color 0.22s ease;
-}
-.level-rail:hover,
-.level-rail:focus-within {
-border-radius: 14px;
-padding: 9px 10px;
-border-color: rgba(0, 242, 254, 0.4);
-}
-.level-rail-header {
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 9px;
-font-weight: 700;
-letter-spacing: 0.04em;
-color: #00f2fe;
-padding-bottom: 3px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-white-space: nowrap;
-}
-.level-rail-percent {
-max-width: 0;
-opacity: 0;
-overflow: hidden;
-margin-left: 0;
-transition: max-width 0.22s ease, opacity 0.2s ease, margin-left 0.22s ease;
-}
-.level-rail:hover .level-rail-percent,
-.level-rail:focus-within .level-rail-percent {
-max-width: 42px;
-opacity: 1;
-margin-left: 6px;
-}
-.level-rail-track {
-position: relative;
-display: flex;
-flex-direction: column;
-gap: 7px;
-padding-left: 14px;
-}
-.level-rail-track::before {
-content: "";
-position: absolute;
-left: 4px;
-top: 4px;
-bottom: 4px;
-width: 2px;
-background: rgba(255, 255, 255, 0.16);
-}
-.level-rail-fill {
-position: absolute;
-left: 4px;
-top: 4px;
-width: 2px;
-height: var(--level-progress, 0%);
-max-height: calc(100% - 8px);
-background: linear-gradient(180deg, #00f2fe, #ffb703);
-box-shadow: 0 0 8px rgba(0, 242, 254, 0.65);
-transition: height 0.12s linear;
-}
-.level-node {
-position: relative;
-display: flex;
-align-items: center;
-font-size: 9px;
-letter-spacing: 0.05em;
-opacity: 0.55;
-text-decoration: none;
-color: inherit;
-white-space: nowrap;
-transition: opacity 0.2s ease, color 0.2s ease;
-}
-.level-node::before {
-content: "";
-position: absolute;
-left: -14px;
-width: 9px;
-height: 9px;
-border-radius: 999px;
-border: 1.5px solid currentColor;
-background: var(--bg-color, #08090c);
-transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-.level-node-label {
-max-width: 0;
-opacity: 0;
-overflow: hidden;
-transform: translateX(-4px);
-transition: max-width 0.26s ease, opacity 0.22s ease, transform 0.26s ease;
-}
-/* Reveal label when completed/unlocked, active, or when hovering/focusing the rail */
-.level-node.done .level-node-label,
-.level-node.active .level-node-label,
-.level-rail:hover .level-node-label,
-.level-rail:focus-within .level-node-label {
-max-width: 84px;
-opacity: 1;
-transform: translateX(0);
-}
-.level-node.done,
-.level-node.active {
-opacity: 1;
-}
-.level-node.done {
-color: #00f2fe;
-}
-.level-node.done::before {
-background: #00f2fe;
-border-color: #00f2fe;
-}
-.level-node.active {
-font-weight: 700;
-color: #ffb703;
-}
-.level-node.active::before {
-background: #ffb703;
-border-color: #ffb703;
-box-shadow: 0 0 8px rgba(255, 183, 3, 0.85);
-transform: scale(1.15);
 }
 /* Theme adaptation across portfolio containers */
 .hero-ambient-bg {
@@ -690,7 +552,7 @@ z-index: 2;
 }
 </style>
 </head>
-<body id="top" class="antialiased min-h-screen flex flex-col justify-between">
+<body class="antialiased min-h-screen flex flex-col justify-between">
 <!-- Snake / Serpent Character Custom Cursor -->
 <div class="snake-cursor-layer" id="snakeCursor" aria-hidden="true">
 <svg class="snake-svg" id="snakeSvg" viewBox="0 0 1200 800" preserveAspectRatio="none">
@@ -734,24 +596,6 @@ d="M -8 -7 C 1 -9, 10 -7, 15 -2 C 9 -3, 1 -4, -8 -2 Z"></path>
 This website is currently under development. If you encounter any errors or experience difficulty accessing any feature or section, please bear with us as we work to improve your experience. We appreciate your patience and understanding.
 </p>
 </div>
-</div>
-</aside>
-<!-- Compact Left-Side Scroll Level Progress Rail -->
-<aside class="level-rail hidden md:flex" id="levelRail" aria-label="Scroll level progress">
-<div class="level-rail-header">
-<span id="levelReadout">1/8</span>
-<span id="levelPercent" class="level-rail-percent">0%</span>
-</div>
-<div class="level-rail-track" id="levelRailTrack">
-<div class="level-rail-fill" id="levelRailFill"></div>
-<a class="level-node active" href="#top" data-target="#heroSection" data-label="Opening Reel" title="01 Opening Reel"><span class="level-node-label">01 REEL</span></a>
-<a class="level-node" href="#videos" data-target="#videos" data-label="Motion Cuts" title="02 Motion Cuts"><span class="level-node-label">02 CUTS</span></a>
-<a class="level-node" href="#showcase" data-target="#showcase" data-label="Production Showcase" title="03 Production Showcase"><span class="level-node-label">03 WORKS</span></a>
-<a class="level-node" href="#assets" data-target="#assets" data-label="Assets Vault" title="04 Assets Vault"><span class="level-node-label">04 ASSETS</span></a>
-<a class="level-node" href="#vault" data-target="#vault" data-label="Knowledge Vault" title="05 Knowledge Vault"><span class="level-node-label">05 VAULT</span></a>
-<a class="level-node" href="#pipeline" data-target="#pipeline" data-label="Toolchain Stack" title="06 Toolchain Stack"><span class="level-node-label">06 STACK</span></a>
-<a class="level-node" href="#models2026" data-target="#models2026" data-label="2026 Models Index" title="07 2026 Models Index"><span class="level-node-label">07 MODELS</span></a>
-<a class="level-node" href="#contact" data-target="#contact" data-label="Booking & Inquiry" title="08 Booking & Inquiry"><span class="level-node-label">08 BOOK</span></a>
 </div>
 </aside>
 <!-- Floating Theme Switcher -->
@@ -817,9 +661,9 @@ style="clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);">
 </header>
 <main class="flex-grow">
 <!-- 2. HERO SECTION -->
-<section id="heroSection" class="relative py-16 lg:py-24 overflow-hidden border-b border-brand-border">
+<section class="relative py-16 lg:py-24 overflow-hidden border-b border-brand-border">
 <div class="hero-ambient-bg absolute inset-0 pointer-events-none"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 md:pl-14">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 <div class="grid lg:grid-cols-12 gap-12 items-center">
 <!-- Left Hero Content -->
 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -1576,72 +1420,6 @@ Notification Message
 </div>
 <!-- JAVASCRIPT LOGIC DATABASE & UI FUNCTIONS -->
 <script>
-// --- LEFT-SIDE SCROLL LEVEL RAIL LOGIC ---
-function initLevelRail() {
-const rail = document.getElementById('levelRail');
-const fill = document.getElementById('levelRailFill');
-const readout = document.getElementById('levelReadout');
-const percentEl = document.getElementById('levelPercent');
-if (!rail || !fill) return;
-const nodes = Array.from(rail.querySelectorAll('.level-node'));
-const targets = nodes.map(node => document.querySelector(node.dataset.target));
-let lastUnlockedLevel = 1;
-let initialized = false;
-nodes.forEach((node, idx) => {
-node.addEventListener('click', (e) => {
-const targetEl = targets[idx];
-if (!targetEl) return;
-e.preventDefault();
-const headerOffset = 92;
-const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
-window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-});
-});
-const update = () => {
-const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-const scrollY = window.scrollY || window.pageYOffset || 0;
-const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
-fill.style.setProperty('--level-progress', `${pct.toFixed(1)}%`);
-document.documentElement.style.setProperty('--level-progress', `${pct.toFixed(1)}%`);
-if (percentEl) percentEl.textContent = `${Math.round(pct)}%`;
-const marker = scrollY + window.innerHeight * 0.32;
-let activeIdx = 0;
-targets.forEach((sec, idx) => {
-if (sec) {
-const secTop = sec.getBoundingClientRect().top + scrollY;
-if (secTop <= marker) activeIdx = idx;
-}
-});
-// At the very bottom of the page, snap to the final level
-if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
-activeIdx = nodes.length - 1;
-}
-nodes.forEach((node, idx) => {
-const isDone = idx < activeIdx;
-const isActive = idx === activeIdx;
-node.classList.toggle('done', isDone);
-node.classList.toggle('active', isActive);
-node.setAttribute('aria-current', isActive ? 'step' : 'false');
-});
-const levelNum = activeIdx + 1;
-if (readout) {
-readout.textContent = `${levelNum}/${nodes.length}`;
-}
-if (!initialized) {
-initialized = true;
-lastUnlockedLevel = levelNum;
-return;
-}
-if (levelNum > lastUnlockedLevel) {
-const label = nodes[activeIdx]?.dataset.label || `Level ${levelNum}`;
-showToast(`LEVEL ${String(levelNum).padStart(2, '0')} UNLOCKED — ${label}`);
-}
-lastUnlockedLevel = levelNum;
-};
-window.addEventListener('scroll', update, { passive: true });
-window.addEventListener('resize', update, { passive: true });
-update();
-}
 // --- SNAKE / SERPENT CHARACTER CURSOR LOGIC ---
 function initMouseLogic() {
 const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -1857,7 +1635,7 @@ toggleDevNotice(e);
 }
 // --- THEME SWITCHER LOGIC ---
 const palettes = {
-system: { bg: '#08090c', text: '#f3f4f6', isLight: false },
+system: { bg: '#08090c', text: '#ebf0ec', isLight: true },
 dark: { bg: '#08090c', text: '#f3f4f6', isLight: false },
 light: { bg: '#f3f4f6', text: '#08090c', isLight: true },
 maroon: { bg: '#2b090c', text: '#f3f4f6', isLight: false },
@@ -1906,10 +1684,7 @@ menu.classList.remove('open');
 });
 function setTheme(mode) {
 currentMode = mode;
-let activePalette = palettes[mode] || palettes.dark;
-if (mode === 'system') {
-  activePalette = systemMediaQuery.matches ? palettes.dark : palettes.light;
-}
+const activePalette = palettes[mode] || palettes.dark;
 document.body.classList.add('theme-active');
 document.documentElement.style.setProperty('--bg-color', activePalette.bg);
 document.documentElement.style.setProperty('--text-color', activePalette.text);
@@ -2354,7 +2129,7 @@ vid.onloadedmetadata = () => {
 if (vid.videoWidth && vid.videoHeight) {
 const detectedRatio = vid.videoWidth / vid.videoHeight;
 videoFrame.style.aspectRatio = `${vid.videoWidth} / ${vid.videoHeight}`;
-videoBadge.innerText = `${vid.videoWidth}x${vid.videoHeight} AUTO-FIT`;
+videoBadge.innerText = `vid.videoWidthx{vid.videoHeight} AUTO-FIT`;
 if (detectedRatio < 0.8) {
 videoFrame.className = "w-full max-w-xs mx-auto rounded-xl overflow-hidden bg-black border border-brand-border flex items-center justify-center";
 } else if (detectedRatio <= 1.2) {
@@ -2365,6 +2140,9 @@ videoFrame.className = "w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-b
 }
 };
 videoFrame.appendChild(vid);
+} else {
+videoFrame.innerHTML = `<iframe src="${data.videoUrl}" class="w-full h-full" allowfullscreen></iframe>`;
+}
 } else {
 videoSection.classList.add('hidden');
 videoFrame.innerHTML = '';
@@ -2880,7 +2658,6 @@ renderAngles();
 initSlider();
 renderModels2026();
 renderAssets();
-initLevelRail();
 const availEl = document.getElementById('interviewAvailabilityText');
 if (availEl) {
 availEl.textContent = INTERVIEW_AVAILABILITY.formatForHR(5);
